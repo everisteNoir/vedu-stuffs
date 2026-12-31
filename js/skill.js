@@ -152,7 +152,7 @@ function skillFiles() {
   for (let l = 6; l <= 12; l++) out[`references/yccd-${l}.md`] = GEN + yccdMd(l);
   out['references/quy-tac.md'] = GEN + rulesMd(); out['references/ra-soat.md'] = GEN + reviewMd(); out['references/van-ban.md'] = GEN + docsMd();
   out['references/vi-du.md'] = GEN + 'Ví dụ kiểu Gọn, bảng hai cột.\n\n````markdown\n' + D.tplMd('moi', { vd: 1 }) + '````\n';
-  out['scripts/convert.cjs'] = `#!/usr/bin/env node\n/* Sinh tự động từ js/core.js của vedu-stuffs. Đừng sửa tay. Cần Node 18 trở lên, không cần cài gì thêm. */\n'use strict';\nconst VER = ${JSON.stringify(D.verText)};\nconst V = (${V.src})();\n(${cli.toString()})(V);\n`;
+  out['scripts/convert.cjs'] = `#!/usr/bin/env node\n/* Sinh tự động từ js/core.js của vedu-stuffs. Đừng sửa tay. Cần Node 18 trở lên, không cần cài gì thêm. */\n'use strict';\nconst VER = ${JSON.stringify(D.verText)};\nconst V = (${V.src})();\n(${cli.toString()})(V);\n`.replace(/\r\n/g, '\n'); // Git trên Windows có thể đổi js/*.js sang CRLF
   return out;
 }
 return { aiPages, skillFiles, fileId, yccdMd };

@@ -1,0 +1,280 @@
+{
+ "ver": {
+  "web": "1.0.0",
+  "vb": "2026-12-31"
+ },
+ "docs": [
+  {
+   "id": "cv5512",
+   "so": "5512/BGDĐT-GDTrH",
+   "ten": "Xây dựng và tổ chức thực hiện kế hoạch giáo dục của nhà trường",
+   "ngay": "2020-12-18",
+   "hl": "2020-12-18",
+   "tt": "hl",
+   "rev": "2020-12-18",
+   "kt": "2026-12-31",
+   "xm": false,
+   "src": [
+    {
+     "ten": "Phụ lục IV, bản có chữ kí số của Bộ GDĐT, đăng trên cổng cấp xã (gov.vn)",
+     "url": "https://bavi.quangngai.gov.vn/upload/2007096/20250911/20201218%20Phu%20luc%204%20Khung%20Ke%20hoach%20bai%20day%20(giao%20an).pdf",
+     "chinhthuc": false
+    }
+   ]
+  },
+  {
+   "id": "tt32",
+   "so": "32/2018/TT-BGDĐT",
+   "ten": "Ban hành Chương trình giáo dục phổ thông",
+   "ngay": "2018-12-26",
+   "hl": "2019-02-15",
+   "tt": "mp",
+   "rev": "2026-11-30",
+   "kt": "2026-12-31",
+   "xm": false,
+   "src": [
+    {
+     "ten": "CSDL quốc gia về VBPL (chương trình các môn nằm trong file ở mục Tải về)",
+     "url": "https://vbpl.vn/van-ban/chi-tiet/thong-tu-32-2018-tt-bgddt-ban-hanh-chuong-trinh-giao-duc-pho-thong--146721",
+     "chinhthuc": true
+    },
+    {
+     "ten": "Chương trình môn Toán, bản PDF dùng để trích",
+     "url": "https://qnu.edu.vn/Resources/Docs/SubDomain/ksp/3.%20CT_Toan.pdf",
+     "chinhthuc": false
+    }
+   ]
+  },
+  {
+   "id": "tt17",
+   "so": "17/2025/TT-BGDĐT",
+   "ten": "Sửa đổi, bổ sung một số nội dung trong Chương trình giáo dục phổ thông",
+   "ngay": "2025-09-12",
+   "hl": "2025-09-12",
+   "tt": "hl",
+   "rev": "2025-09-12",
+   "kt": "2026-12-31",
+   "xm": false,
+   "src": [
+    {
+     "ten": "Cổng Thông tin điện tử Chính phủ",
+     "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=215347",
+     "chinhthuc": true
+    },
+    {
+     "ten": "Bản PDF",
+     "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/9/17-bgddt.pdf",
+     "chinhthuc": true
+    }
+   ]
+  },
+  {
+   "id": "tt101",
+   "so": "101/2026/TT-BGDĐT",
+   "ten": "Sửa đổi, bổ sung một số nội dung trong Chương trình giáo dục phổ thông",
+   "ngay": "2026-11-30",
+   "hl": "2027-01-15",
+   "tt": "hl",
+   "rev": "2026-11-30",
+   "kt": "2026-12-31",
+   "xm": false,
+   "src": [
+    {
+     "ten": "Cổng Xây dựng chính sách, pháp luật (Chính phủ)",
+     "url": "https://xaydungchinhsach.chinhphu.vn/thong-tu-so-101-2026-tt-bgddt-sua-doi-bo-sung-chuong-trinh-giao-duc-pho-thong-119261207131312543.htm",
+     "chinhthuc": true
+    }
+   ]
+  },
+  {
+   "id": "dtct",
+   "so": "Dự thảo tháng 12/2026",
+   "ten": "Chương trình giáo dục phổ thông 2018 chỉnh sửa",
+   "ngay": "2026-12-16",
+   "hl": "",
+   "tt": "dt",
+   "rev": "2026-12-16",
+   "kt": "2026-12-31",
+   "xm": false,
+   "src": [
+    {
+     "ten": "Giới thiệu dự thảo",
+     "url": "https://xaydungchinhsach.chinhphu.vn/du-thao-chuong-trinh-gdpt-2018-chinh-sua-giam-tai-de-hoc-sinh-duoc-hoc-nhieu-hon-119261217122537828.htm",
+     "chinhthuc": true
+    },
+    {
+     "ten": "Bài giải thích thêm",
+     "url": "https://xaydungchinhsach.chinhphu.vn/chuong-trinh-giao-duc-pho-thong-2018-giu-vung-nen-tang-giam-tai-thuc-chat-mo-ra-nhung-khong-gian-phat-trien-moi-cho-hoc-sinh-119261216150552088.htm",
+     "chinhthuc": true
+    }
+   ]
+  },
+  {
+   "id": "tt15",
+   "so": "15/2026/TT-BGDĐT",
+   "ten": "Điều lệ trường trung học cơ sở, trường trung học phổ thông và trường phổ thông có nhiều cấp học",
+   "ngay": "2026-03-24",
+   "hl": "2026-05-10",
+   "tt": "hl",
+   "rev": "2026-05-19",
+   "kt": "2026-12-31",
+   "xm": false,
+   "src": [
+    {
+     "ten": "Cổng Thông tin điện tử Chính phủ",
+     "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=217678",
+     "chinhthuc": true
+    },
+    {
+     "ten": "Bản PDF",
+     "url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/15-bgddt.pdf",
+     "chinhthuc": true
+    }
+   ]
+  },
+  {
+   "id": "tt22",
+   "so": "22/2021/TT-BGDĐT",
+   "ten": "Quy định về đánh giá học sinh trung học cơ sở và học sinh trung học phổ thông",
+   "ngay": "2021-07-20",
+   "hl": "2021-09-05",
+   "tt": "mp",
+   "rev": "2026-10-16",
+   "kt": "2026-12-31",
+   "xm": false,
+   "src": [
+    {
+     "ten": "Cổng Thông tin điện tử Chính phủ",
+     "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=203926",
+     "chinhthuc": true
+    }
+   ]
+  },
+  {
+   "id": "tt89",
+   "so": "89/2026/TT-BGDĐT",
+   "ten": "Sửa đổi, bổ sung quy định đánh giá học sinh tiểu học, trung học cơ sở và trung học phổ thông",
+   "ngay": "2026-10-16",
+   "hl": "2026-12-01",
+   "tt": "hl",
+   "rev": "2026-10-16",
+   "kt": "2026-12-31",
+   "xm": false,
+   "src": [
+    {
+     "ten": "Cổng Thông tin điện tử Chính phủ",
+     "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=220070",
+     "chinhthuc": true
+    }
+   ]
+  },
+  {
+   "id": "cv5208",
+   "so": "5208/BGDĐT-GDPT",
+   "ten": "Hướng dẫn thực hiện nhiệm vụ giáo dục phổ thông năm học 2026-2027",
+   "ngay": "2026-08-07",
+   "hl": "2026-08-07",
+   "tt": "hl",
+   "rev": "2026-08-07",
+   "kt": "2026-12-31",
+   "xm": false,
+   "src": [
+    {
+     "ten": "Bộ Giáo dục và Đào tạo",
+     "url": "https://moet.gov.vn/tin-tuc/bo-gddt-huong-dan-thuc-hien-nhiem-vu-giao-duc-pho-thong-nam-hoc-2026-20272.html",
+     "chinhthuc": true
+    }
+   ]
+  },
+  {
+   "id": "qd3588",
+   "so": "3588/QĐ-BGDĐT",
+   "ten": "Bộ sách giáo khoa giáo dục phổ thông sử dụng thống nhất toàn quốc",
+   "ngay": "2025-12-26",
+   "hl": "2025-12-26",
+   "tt": "hl",
+   "rev": "2025-12-26",
+   "kt": "2026-12-31",
+   "xm": false,
+   "src": [
+    {
+     "ten": "Cổng Xây dựng chính sách, pháp luật (Chính phủ)",
+     "url": "https://xaydungchinhsach.chinhphu.vn/quyet-dinh-so-3588-qd-bgddt-ve-bo-sach-giao-khoa-giao-duc-pho-thong-su-dung-thong-nhat-toan-quoc-119251227145448874.htm",
+     "chinhthuc": true
+    }
+   ]
+  },
+  {
+   "id": "tt02",
+   "so": "02/2025/TT-BGDĐT",
+   "ten": "Quy định Khung năng lực số cho người học",
+   "ngay": "2025-01-24",
+   "hl": "2025-03-11",
+   "tt": "hl",
+   "rev": "2025-01-24",
+   "kt": "2026-12-31",
+   "xm": false,
+   "src": [
+    {
+     "ten": "Cổng Thông tin điện tử Chính phủ",
+     "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=212648",
+     "chinhthuc": true
+    }
+   ]
+  },
+  {
+   "id": "cv3456",
+   "so": "3456/BGDĐT-GDPT",
+   "ten": "Hướng dẫn triển khai Khung năng lực số cho học sinh phổ thông",
+   "ngay": "2025-06-27",
+   "hl": "2025-06-27",
+   "tt": "hl",
+   "rev": "2025-06-27",
+   "kt": "2026-12-31",
+   "xm": true,
+   "src": [
+    {
+     "ten": "Thư viện Pháp luật",
+     "url": "https://thuvienphapluat.vn/cong-van/Giao-duc/Cong-van-3456-BGDDT-GDPT-2025-huong-dan-thuc-hien-khung-nang-luc-so-cho-hoc-sinh-pho-thong-668223.aspx",
+     "chinhthuc": false
+    }
+   ]
+  },
+  {
+   "id": "cv7991",
+   "so": "7991/BGDĐT-GDTrH",
+   "ten": "Kiểm tra, đánh giá đối với cấp trung học cơ sở, trung học phổ thông",
+   "ngay": "2024-12-17",
+   "hl": "2024-12-17",
+   "tt": "hl",
+   "rev": "2024-12-17",
+   "kt": "2026-12-31",
+   "xm": true,
+   "src": [
+    {
+     "ten": "Bản đăng trên trang tra cứu pháp luật",
+     "url": "https://caselaw.vn/van-ban-phap-luat/432537-cong-van-so-7991-bgddt-gdtrh-ngay-17-12-2024-cua-bo-giao-duc-va-dao-tao-thuc-hien-kiem-tra-danh-gia-doi-voi-cap-trung-hoc-co-so-trung-hoc-pho-thong",
+     "chinhthuc": false
+    }
+   ]
+  },
+  {
+   "id": "qd2422",
+   "so": "2422/QĐ-BGDĐT",
+   "ten": "Khung nội dung giáo dục trí tuệ nhân tạo cho học sinh phổ thông",
+   "ngay": "2026-08-18",
+   "hl": "2026-08-18",
+   "tt": "hl",
+   "rev": "2026-08-18",
+   "kt": "2026-12-31",
+   "xm": false,
+   "src": [
+    {
+     "ten": "Bộ Giáo dục và Đào tạo",
+     "url": "https://moet.gov.vn/van-ban/van-ban-chi-dao-dieu-hanh/quyet-dinh-ban-hanh-khung-noi-dung-giao-duc-tri-tue-nhan-tao-cho-hoc-sinh-pho-thong.html",
+     "chinhthuc": true
+    }
+   ]
+  }
+ ]
+}

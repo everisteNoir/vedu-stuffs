@@ -1,0 +1,31 @@
+# vedu-stuffs
+
+> Quy tắc, mẫu và yêu cầu cần đạt để AI soạn giáo án Toán lớp 6-12 (Việt Nam). AI: mở MỘT file soạn bài khớp với loại bài và kiểu (mặc định Gọn, trả về Markdown), thêm file yêu cầu cần đạt của lớp đó, rồi trả về bài hoàn chỉnh.
+
+Phiên bản: v1.0.0 · VB 2026-12-31
+
+## Files
+- [KHBD bài mới · Gọn · trả về Markdown](https://vedu-stuffs.pages.dev/ai/moi-gon.md)
+- [KHBD bài mới · Gọn · trả về file Word](https://vedu-stuffs.pages.dev/ai/moi-gon-word.md)
+- [KHBD bài mới · Đủ khung · trả về Markdown](https://vedu-stuffs.pages.dev/ai/moi-du.md)
+- [KHBD bài mới · Đủ khung · trả về file Word](https://vedu-stuffs.pages.dev/ai/moi-du-word.md)
+- [KHBD luyện tập · Gọn · trả về Markdown](https://vedu-stuffs.pages.dev/ai/luyentap-gon.md)
+- [KHBD luyện tập · Gọn · trả về file Word](https://vedu-stuffs.pages.dev/ai/luyentap-gon-word.md)
+- [KHBD luyện tập · Đủ khung · trả về Markdown](https://vedu-stuffs.pages.dev/ai/luyentap-du.md)
+- [KHBD luyện tập · Đủ khung · trả về file Word](https://vedu-stuffs.pages.dev/ai/luyentap-du-word.md)
+- [KHBD ôn tập · Gọn · trả về Markdown](https://vedu-stuffs.pages.dev/ai/ontap-gon.md)
+- [KHBD ôn tập · Gọn · trả về file Word](https://vedu-stuffs.pages.dev/ai/ontap-gon-word.md)
+- [KHBD ôn tập · Đủ khung · trả về Markdown](https://vedu-stuffs.pages.dev/ai/ontap-du.md)
+- [KHBD ôn tập · Đủ khung · trả về file Word](https://vedu-stuffs.pages.dev/ai/ontap-du-word.md)
+- [Phiếu học tập · trả về Markdown](https://vedu-stuffs.pages.dev/ai/phieu.md)
+- [Phiếu học tập · trả về file Word](https://vedu-stuffs.pages.dev/ai/phieu-word.md)
+- [Yêu cầu cần đạt Toán 6](https://vedu-stuffs.pages.dev/ai/yccd-6.md)
+- [Yêu cầu cần đạt Toán 7](https://vedu-stuffs.pages.dev/ai/yccd-7.md)
+- [Yêu cầu cần đạt Toán 8](https://vedu-stuffs.pages.dev/ai/yccd-8.md)
+- [Yêu cầu cần đạt Toán 9](https://vedu-stuffs.pages.dev/ai/yccd-9.md)
+- [Yêu cầu cần đạt Toán 10](https://vedu-stuffs.pages.dev/ai/yccd-10.md)
+- [Yêu cầu cần đạt Toán 11](https://vedu-stuffs.pages.dev/ai/yccd-11.md)
+- [Yêu cầu cần đạt Toán 12](https://vedu-stuffs.pages.dev/ai/yccd-12.md)
+- [Toàn bộ quy tắc, có ví dụ](https://vedu-stuffs.pages.dev/ai/quy-tac.md)
+- [Rà soát giáo án](https://vedu-stuffs.pages.dev/ai/ra-soat.md)
+- [Văn bản làm căn cứ, có link nguồn](https://vedu-stuffs.pages.dev/ai/van-ban.md)

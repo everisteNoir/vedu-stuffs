@@ -1,0 +1,142 @@
+{
+ "ngay": "2026-12-31",
+ "nguon": {
+  "https://bavi.quangngai.gov.vn/upload/2007096/20250911/20201218%20Phu%20luc%204%20Khung%20Ke%20hoach%20bai%20day%20(giao%20an).pdf": {
+   "ma": 200,
+   "co": 453258
+  },
+  "https://qnu.edu.vn/Resources/Docs/SubDomain/ksp/3.%20CT_Toan.pdf": {
+   "ma": 200,
+   "co": 1035429
+  },
+  "https://vanban.chinhphu.vn/?pageid=27160&docid=215347": {
+   "ma": 200,
+   "cosohieu": true,
+   "hieuluc": "12-09-2025"
+  },
+  "https://datafiles.chinhphu.vn/cpp/files/vbpq/2025/9/17-bgddt.pdf": {
+   "ma": 200,
+   "co": 8203245
+  },
+  "https://xaydungchinhsach.chinhphu.vn/thong-tu-so-101-2026-tt-bgddt-sua-doi-bo-sung-chuong-trinh-giao-duc-pho-thong-119261207131312543.htm": {
+   "ma": 200,
+   "cosohieu": true
+  },
+  "https://xaydungchinhsach.chinhphu.vn/du-thao-chuong-trinh-gdpt-2018-chinh-sua-giam-tai-de-hoc-sinh-duoc-hoc-nhieu-hon-119261217122537828.htm": {
+   "ma": 200
+  },
+  "https://xaydungchinhsach.chinhphu.vn/chuong-trinh-giao-duc-pho-thong-2018-giu-vung-nen-tang-giam-tai-thuc-chat-mo-ra-nhung-khong-gian-phat-trien-moi-cho-hoc-sinh-119261216150552088.htm": {
+   "ma": 200
+  },
+  "https://vanban.chinhphu.vn/?pageid=27160&docid=217678": {
+   "ma": 200,
+   "cosohieu": true,
+   "hieuluc": "10-05-2026"
+  },
+  "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/15-bgddt.pdf": {
+   "ma": 200,
+   "co": 13252825
+  },
+  "https://vanban.chinhphu.vn/?pageid=27160&docid=203926": {
+   "ma": 200,
+   "cosohieu": true,
+   "hieuluc": "05-09-2021"
+  },
+  "https://vanban.chinhphu.vn/?pageid=27160&docid=220070": {
+   "ma": 200,
+   "cosohieu": true,
+   "hieuluc": "01-12-2026"
+  },
+  "https://moet.gov.vn/tin-tuc/bo-gddt-huong-dan-thuc-hien-nhiem-vu-giao-duc-pho-thong-nam-hoc-2026-20272.html": {
+   "ma": 200,
+   "cosohieu": true
+  },
+  "https://xaydungchinhsach.chinhphu.vn/quyet-dinh-so-3588-qd-bgddt-ve-bo-sach-giao-khoa-giao-duc-pho-thong-su-dung-thong-nhat-toan-quoc-119251227145448874.htm": {
+   "ma": 200,
+   "cosohieu": true
+  },
+  "https://vanban.chinhphu.vn/?pageid=27160&docid=212648": {
+   "ma": 200,
+   "cosohieu": true,
+   "hieuluc": "11-03-2025"
+  },
+  "https://moet.gov.vn/van-ban/van-ban-chi-dao-dieu-hanh/quyet-dinh-ban-hanh-khung-noi-dung-giao-duc-tri-tue-nhan-tao-cho-hoc-sinh-pho-thong.html": {
+   "ma": 200,
+   "cosohieu": false
+  }
+ },
+ "daxem": [
+  "Thông tư 123/2026/TT-BGDĐT",
+  "Thông tư 122/2026/TT-BGDĐT",
+  "Thông tư 120/2026/TT-BGDĐT",
+  "Thông tư 121/2026/TT-BGDĐT",
+  "Thông tư 119/2026/TT-BGDĐT",
+  "Thông tư 118/2026/TT-BGDĐT",
+  "Thông tư 117/2026/TT-BGDĐT",
+  "Thông tư 116/2026/TT-BGDĐT",
+  "Thông tư 115/2026/TT-BGDĐT",
+  "Thông tư 114/2026/TT-BGDĐT",
+  "Thông tư 113/2026/TT-BGDĐT",
+  "Thông tư 112/2026/TT-BGDĐT",
+  "Thông tư 110/2026/TT-BGDĐT",
+  "Thông tư 111/2026/TT-BGDĐT",
+  "Thông tư 109/2026/TT-BGDĐT",
+  "Thông tư 108/2026/TT-BGDĐT",
+  "Thông tư 107/2026/TT-BGDĐT",
+  "Thông tư 106/2026/TT-BGDĐT",
+  "Thông tư 105/2026/TT-BGDĐT",
+  "Thông tư 104/2026/TT-BGDĐT",
+  "Thông tư 103/2026/TT-BGDĐT",
+  "Thông tư 102/2026/TT-BGDĐT",
+  "Thông tư 101/2026/TT-BGDĐT",
+  "Thông tư 100/2026/TT-BGDĐT",
+  "Quyết định 3994/QĐ-BGDĐT",
+  "Quyết định 3993/QĐ-BGDĐT",
+  "Công văn 9776/BGDĐT-GDĐH",
+  "Quyết định 3992/QĐ-BGDĐT",
+  "Quyết định 3985/QĐ-BGDĐT",
+  "Quyết định 3894/QĐ-BGDĐT",
+  "Quyết định 3873/QĐ-BGDĐT",
+  "Khác 2719/KH-BGDĐT",
+  "Quyết định 3868/QĐ-BGDĐT",
+  "Quyết định 3866/QĐ-BGDĐT",
+  "Quyết định 3865/QĐ-BGDĐT",
+  "Quyết định 3853/QĐ-BGDĐT",
+  "Khác 3073/TB-VP",
+  "Quyết định 3871/QĐ-BGDĐT",
+  "Khác 2707/KH-BGDĐT",
+  "Quyết định 3832/QĐ-BGDĐT",
+  "Quyết định 3825/QĐ-BGDĐT",
+  "Quyết định 3824/QĐ-BGDĐT",
+  "Quyết định 3823/QĐ-BGDĐT",
+  "Khác 2699/KH-BGDĐT-BTP",
+  "Quyết định 3795/QĐ-BGDĐT",
+  "Quyết định 3794/QĐ-BGDĐT",
+  "Quyết định 3782/QĐ-BGDĐT"
+ ],
+ "nhac": {
+  "32/2018/TT-BGDĐT": [
+   "203766",
+   "206343",
+   "215347"
+  ],
+  "17/2025/TT-BGDĐT": [
+   "215347"
+  ],
+  "101/2026/TT-BGDĐT": [],
+  "15/2026/TT-BGDĐT": [
+   "217678",
+   "220840"
+  ],
+  "22/2021/TT-BGDĐT": [
+   "203926",
+   "220070"
+  ],
+  "89/2026/TT-BGDĐT": [
+   "220070"
+  ],
+  "02/2025/TT-BGDĐT": [
+   "212648"
+  ]
+ }
+}

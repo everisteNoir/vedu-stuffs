@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>vedu-stuffs: giáo án Toán cho AI của bạn</title>
+<meta name="description" content="Quy tắc, mẫu, yêu cầu cần đạt Toán 6-12 và prompt để AI của bạn soạn giáo án, rồi đổi sang Word và LaTeX ngay trên máy.">
+<meta name="color-scheme" content="light dark">
+<link rel="alternate" type="text/plain" href="llms.txt" title="Quy tắc và mẫu dạng chữ cho AI">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%238C2F39'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-style='italic' fill='%23FBF8F3' text-anchor='middle'%3Ev%3C/text%3E%3C/svg%3E">
+<script>
+  /* Áp giao diện và ngôn ngữ đã lưu trước khi vẽ để không bị nháy. */
+  try {
+    var s0 = JSON.parse(localStorage.getItem('vedu.v1') || '{}');
+    if (s0.theme === 'dark' || (!s0.theme && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+    if (s0.lang === 'en') document.documentElement.lang = 'en';
+  } catch (e) {}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.48.0/dist/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================ 1. MÀU VÀ KÍCH THƯỚC */
+:root{
+  --bg:#F7F5F1; --panel:#FFFFFF; --sunk:#F1EEE8; --line:#E3DED5; --line-2:#CFC8BC;
+  --fg:#15171B; --mut:#565A61; --faint:#75706A;
+  --accent:#8C2F39; --accent-2:#74232D; --on-accent:#FFFFFF; --tint:rgba(140,47,57,.07);
+  --bad:#A33A34; --good:#2F6B4F; --warn:#8A5A00; --warn-bg:#FBF3E0; --ring:rgba(140,47,57,.3);
+  --bar:56px; --rail:232px; --r:8px; --shadow:0 18px 44px -22px rgba(30,25,20,.35); --knob:#FFFFFF; color-scheme:light;
+}
+.dark{
+  --bg:#0A0B0E; --panel:#111318; --sunk:#0C0E12; --line:#23262E; --line-2:#363B45;
+  --fg:#EDEAE4; --mut:#A8A39A; --faint:#8B867E;
+  --accent:#E4B36B; --accent-2:#F3D09B; --on-accent:#16110A; --tint:rgba(228,179,107,.09);
+  --bad:#E08178; --good:#7FC4A2; --warn:#E7BE72; --warn-bg:#231C0F; --ring:rgba(228,179,107,.4);
+  --shadow:0 18px 44px -22px rgba(0,0,0,.8); --knob:#2B303A; color-scheme:dark;
+}
+/* ============================================================ 2. NỀN */
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--bar) + 16px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.6 Inter,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;min-height:100dvh}
+h1,h2,h3{font-family:Newsreader,Cambria,'Times New Roman',serif;font-weight:500;line-height:1.25;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:32px} h2{font-size:22px} h3{font-size:18px}
+p{margin:0 0 10px} a{color:var(--accent);text-underline-offset:3px} a:hover{color:var(--accent-2)}
+button,input,select,textarea{font:inherit;color:inherit}
+code,pre,.mono{font-family:'JetBrains Mono',ui-monospace,Consolas,monospace}
+code{font-size:.88em;background:var(--sunk);border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+kbd{font:500 11px/1 'JetBrains Mono',monospace;border:1px solid var(--line-2);border-radius:4px;padding:3px 6px;background:var(--panel)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+[hidden]{display:none!important}
+.skip{position:fixed;top:8px;left:8px;z-index:90;transform:translateY(-200%);background:var(--panel);border:1px solid var(--line-2);border-radius:6px;padding:8px 12px}
+.skip:focus{transform:none}
+/* ============================================================ 3. KHUNG TRANG */
+#bar{position:fixed;inset:0 0 auto 0;height:var(--bar);z-index:40;display:flex;align-items:center;gap:12px;padding:0 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+.brand{font:500 21px/1 Newsreader,Cambria,'Times New Roman',serif;letter-spacing:-.015em;color:var(--fg);text-decoration:none;white-space:nowrap;flex:none}
+.brand:hover{color:var(--accent)}
+.search{position:relative;flex:1 1 0;min-width:0;max-width:560px;margin-inline:auto;display:flex;align-items:center;gap:8px;height:36px;padding:0 8px 0 11px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--bg)}
+.search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--ring)}
+.search i{color:var(--faint)} .search input{flex:1 1 0;min-width:0;border:0;outline:0;background:none;font-size:14px}
+.search input::placeholder{color:var(--faint)} .search input::-webkit-search-cancel-button{display:none}
+.ib{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:36px;height:36px;padding:0 8px;border:1px solid transparent;border-radius:var(--r);background:none;cursor:pointer;color:var(--mut);font-size:14px;flex:none}
+.ib:hover{background:var(--sunk);color:var(--fg)} .ib i{font-size:18px}
+#rail{position:fixed;top:var(--bar);bottom:0;left:0;width:var(--rail);z-index:30;overflow-y:auto;background:var(--panel);border-right:1px solid var(--line);padding:16px 12px;display:flex;flex-direction:column;gap:18px}
+#rail .gh{font-size:12px;color:var(--faint);padding:0 10px 4px}
+#rail a.nv{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:6px;color:var(--mut);text-decoration:none;font-size:14.5px}
+#rail a.nv i{font-size:18px;color:var(--faint)}
+#rail a.nv:hover{background:var(--sunk);color:var(--fg)}
+#rail a.nv[aria-current]{background:var(--tint);color:var(--accent);font-weight:500} #rail a.nv[aria-current] i{color:inherit}
+#ver{margin-top:auto;padding:0 10px;font:400 12px/1.5 'JetBrains Mono',monospace}
+#ver a{color:var(--faint)}
+#scrim{position:fixed;inset:var(--bar) 0 0 0;background:rgba(0,0,0,.45);z-index:25}
+#pane{margin:var(--bar) 0 0 var(--rail);padding:32px clamp(16px,3vw,44px) 90px;outline:0;min-width:0}
+.wrap{max-width:1240px;margin:0 auto} .narrow{max-width:860px}
+.lead{color:var(--mut);margin:8px 0 22px;max-width:70ch}
+.only-m{display:none}
+@media (max-width:899px){
+  .only-m{display:inline-flex} #pane{margin-left:0;padding-top:24px} h1{font-size:27px} .search kbd{display:none}
+  #rail{transform:translateX(-102%);visibility:hidden;width:min(290px,84vw);transition:transform .22s ease,visibility 0s .22s} body.menu #rail{transform:none;visibility:visible;transition:transform .22s ease}
+}
+@media (max-width:420px){#bar{gap:6px;padding:0 10px}.brand{font-size:18px}}
+/* ============================================================ 4. THÀNH PHẦN */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:7px 14px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--panel);cursor:pointer;font-size:14px;font-weight:500;line-height:1.3;text-decoration:none;color:var(--fg)}
+.btn:hover{border-color:var(--accent);color:var(--accent)} .btn i{font-size:17px}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)} .btn.pri:hover{background:var(--accent-2);border-color:var(--accent-2);color:var(--on-accent)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;pointer-events:none}
+.btn.sm{min-height:32px;padding:4px 10px;font-size:13px}
+.lnk{border:0;background:none;padding:4px 2px;color:var(--accent);cursor:pointer;font-size:13.5px;text-decoration:underline;text-underline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.stack>*+*,.stack>.pre{margin-top:14px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:3px;padding:3px;border-radius:9px;background:var(--sunk);border:1px solid var(--line);max-width:100%}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.seg span{display:block;padding:5px 12px;border-radius:6px;font-size:14px;color:var(--mut);white-space:nowrap}
+.seg label:hover span{color:var(--fg)}
+.seg input:checked+span{background:var(--knob);color:var(--accent);font-weight:500;box-shadow:0 1px 2px rgba(0,0,0,.16)}
+.seg input:focus-visible+span{outline:2px solid var(--accent);outline-offset:1px}
+.fld{display:block;min-width:0} .fld>.lb,.lb{display:block;font-size:13.5px;font-weight:500;margin-bottom:5px}
+.hint{font-size:13px;color:var(--mut);margin:6px 0 0}
+.in{width:100%;min-height:38px;padding:7px 11px;border:1px solid var(--line-2);border-radius:var(--r);background:var(--bg)}
+.in:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px var(--ring)} .in::placeholder{color:var(--faint)}
+select.in{padding-right:8px;text-overflow:ellipsis}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:14px}
+.bd{display:inline-block;font-size:12px;line-height:1.4;padding:2px 8px;border-radius:99px;border:1px solid var(--line-2);color:var(--mut);white-space:nowrap}
+.bd.qd{color:var(--accent);border-color:currentColor} .bd.kt{color:var(--good);border-color:currentColor} .bd.w{color:var(--warn);background:var(--warn-bg);border-color:transparent}
+.note{padding:11px 14px;border-radius:var(--r);background:var(--sunk);border:1px solid var(--line);font-size:14px} .note.w{background:var(--warn-bg);border-color:transparent;color:var(--fg)} .note p:last-child{margin:0}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 20px;border-bottom:1px solid var(--line)}
+.tabs a{padding:8px 11px;color:var(--mut);text-decoration:none;font-size:14.5px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs a:hover{color:var(--fg)} .tabs a[aria-current]{color:var(--accent);border-color:var(--accent);font-weight:500}
+details>summary{cursor:pointer;font-weight:500;font-size:14px;padding:4px 0} details>summary::marker{color:var(--faint)}
+/* hai cột làm việc */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:22px;align-items:start}
+@media (max-width:1080px){.duo{grid-template-columns:minmax(0,1fr)}}
+@media (min-width:1081px){.sticky{position:sticky;top:calc(var(--bar) + 18px)}}
+.pre{margin:0;padding:14px 16px;background:var(--sunk);border:1px solid var(--line);border-radius:var(--r);font-size:12.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;overflow-y:auto;max-height:min(62vh,640px)}
+/* yêu cầu cần đạt */
+.yc{border:1px solid var(--line);border-radius:var(--r);background:var(--bg);padding:10px 12px}
+.yc .yh{display:flex;gap:8px;align-items:baseline;justify-content:space-between;font-size:14px;font-weight:500}
+.ck{display:flex;gap:10px;align-items:flex-start;padding:5px 0;font-size:14.5px;cursor:pointer}
+.ck input{flex:none;width:17px;height:17px;margin:3px 0 0;accent-color:var(--accent)}
+.ck .id{font:400 12px/1.8 'JetBrains Mono',monospace;color:var(--faint);flex:none;min-width:58px}
+.topic{padding:16px 0;border-top:1px solid var(--line)} .topic h3{font-size:17px}
+.dock{position:sticky;bottom:14px;z-index:20;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 14px;background:var(--panel);border:1px solid var(--line-2);border-radius:10px;box-shadow:var(--shadow);margin-top:20px}
+/* quy tắc */
+.rule{padding:22px 0;border-top:1px solid var(--line)} .rule:first-of-type{border-top:0;padding-top:4px}
+.rule .rh{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;margin-bottom:6px} .rule .rh .id{font:400 12.5px 'JetBrains Mono',monospace;color:var(--faint);text-decoration:none}
+.rule.on{background:var(--tint);box-shadow:0 0 0 14px var(--tint);border-radius:2px}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-top:10px}
+.ex{border:1px solid var(--line);border-radius:var(--r);background:var(--panel);overflow:hidden;min-width:0}
+.ex>.t{font-size:13px;font-weight:500;padding:6px 12px;border-bottom:1px solid var(--line)} .ex.n>.t{color:var(--bad)} .ex.y>.t{color:var(--good)}
+.ex>.b{padding:10px 14px;overflow-x:auto;font-size:14.5px} .ex .b>*:last-child{margin-bottom:0} .ex pre{margin:0;font-size:12.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.ex .b h3,.ex .b h4,.ex .b h5{font:600 14.5px/1.5 Inter,sans-serif;letter-spacing:0;margin:4px 0} .ex ul,.ex ol{margin:0 0 8px;padding-left:20px}
+.src{font-size:13.5px;color:var(--mut);margin-top:10px}
+/* bảng chung */
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px} .tbl th,.tbl td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-top:1px solid var(--line)} .tbl th{font-weight:500;color:var(--mut);font-size:13.5px;border-top:0}
+.scroll{overflow-x:auto}
+.prose table{width:100%;border-collapse:collapse;margin:6px 0 14px;font-size:14.5px} .prose th,.prose td{text-align:left;vertical-align:top;padding:8px 12px 8px 0;border-top:1px solid var(--line)} .prose th{font-weight:500;color:var(--mut)} .prose section{padding:22px 0;border-top:1px solid var(--line)} .prose section:first-of-type{border:0;padding-top:0} .prose h2{margin-bottom:10px} .prose li{margin-bottom:5px}
+.cmd{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:8px 0 12px;padding:9px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--sunk)} .cmd code{border:0;padding:0;background:none;font-size:13.5px;overflow-wrap:anywhere}
+.toc{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin:0 0 24px} .prose pre{margin:8px 0;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--sunk);font-size:12.5px;white-space:pre-wrap;overflow-wrap:anywhere} .prose td code{white-space:normal;overflow-wrap:anywhere}
+@media (max-width:640px){.prose table,.prose tbody,.prose tr,.prose td{display:block} .prose tr{padding:10px 0;border-top:1px solid var(--line)} .prose tr:has(th){display:none} .prose td{border:0;padding:2px 0}}
+.doc{padding:20px 0;border-top:1px solid var(--line)} .doc dl{display:flex;flex-wrap:wrap;gap:4px 22px;margin:6px 0 10px;font-size:14px} .doc dt{color:var(--mut);display:inline} .doc dd{display:inline;margin:0 0 0 5px}
+/* thông báo kiểm tra */
+.msgs{list-style:none;margin:0;padding:0;font-size:14px} .msgs li{display:flex;gap:9px;padding:6px 0;border-top:1px solid var(--line)} .msgs li:first-child{border:0} .msgs i{font-size:17px;margin-top:2px;flex:none}
+.msgs .err i{color:var(--bad)} .msgs .warn i{color:var(--warn)} .msgs .info i{color:var(--mut)} .msgs .ok i{color:var(--good)}
+/* mẫu trường */
+.drop{border:1px dashed var(--line-2);border-radius:var(--r);padding:12px 14px;background:var(--bg)} .drop.over{border-color:var(--accent);background:var(--tint)}
+.drop input[type=file]:focus-visible+.btn{outline:2px solid var(--accent);outline-offset:2px}
+.map{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:6px;margin-top:8px}
+.map div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px);gap:10px;align-items:center;padding:5px 10px;border-top:1px solid var(--line);font-size:13.5px} .map div:first-child{border:0} .map .sub>span{padding-left:16px} .map .off>span{color:var(--faint);text-decoration:line-through}
+.map select{width:100%;min-height:30px;border:1px solid var(--line);border-radius:5px;background:var(--panel);font-size:13px;padding:2px 4px}
+@media (max-width:480px){.map div{grid-template-columns:minmax(0,1fr)}}
+/* trang giấy xem trước */
+.paper,.ex>.b,.scroll,.d-m,.d-cols>tbody>tr>td{position:relative} /* chữ ẩn của KaTeX là absolute, phải nằm gọn trong khung cuộn */
+.paper{background:#fff;color:#111;border:1px solid var(--line);border-radius:6px;padding:clamp(16px,3.5vw,38px) clamp(14px,3.5vw,42px);font:400 15px/1.5 'Times New Roman',Tinos,serif;overflow-x:auto;color-scheme:light}
+.paper p{margin:0 0 5px} .paper h3,.paper h4,.paper h5,.paper h6{font:700 15px/1.5 'Times New Roman',Tinos,serif;letter-spacing:0;margin:9px 0 3px;color:#111} .paper h6{font-style:italic}
+.paper ul,.paper ol{margin:0 0 6px;padding-left:24px}
+.d-head{display:grid;grid-template-columns:1fr 1fr;gap:16px} .d-title{text-align:center;margin:14px 0 12px}
+.d-tb,.d-tab{border-collapse:collapse;margin:7px 0} .d-tb{width:100%} .d-tb th,.d-tb td{border:1px solid currentColor;padding:5px 9px;vertical-align:top;text-align:left} .d-tb th{text-align:center;font-weight:700}
+.d-cols{table-layout:fixed} .d-cols>tbody>tr>td{width:50%;overflow-wrap:break-word;overflow-x:auto} @media (max-width:560px){.d-cols{min-width:520px}}
+.d-tab{border:1px solid currentColor} .d-tab th{border-right:1px solid currentColor;padding:4px 12px;font-weight:400} .d-tab td{padding:3px 9px;text-align:center;min-width:24px} .d-tab .ln{border-bottom:1px solid currentColor} .d-tab .ar{font-weight:400}
+.d-fig{border:1px dashed currentColor;padding:12px;margin:8px 0;text-align:center;font-size:.95em} .d-line{border-bottom:1px dotted currentColor;height:26px} .d-br{border:0;border-top:1px dashed #888;margin:18px 0} .d-m{margin:7px 0;overflow-x:auto;overflow-y:hidden;text-align:center}
+.md-in{width:100%;min-height:min(56vh,560px);resize:vertical;font:400 13px/1.6 'JetBrains Mono',ui-monospace,Consolas,monospace;tab-size:2}
+/* tìm kiếm và thông báo nổi */
+#sp{position:fixed;z-index:50;top:calc(var(--bar) + 4px);left:50%;transform:translateX(-50%);width:min(660px,calc(100vw - 20px));max-height:min(66vh,560px);overflow-y:auto;background:var(--panel);border:1px solid var(--line-2);border-radius:10px;box-shadow:var(--shadow);padding:6px}
+#sp a{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:8px 10px;border-radius:6px;color:var(--fg);text-decoration:none;font-size:14.5px} #sp a[aria-selected=true]{background:var(--tint)} #sp a .k{font-size:12.5px;color:var(--mut);padding-top:2px} #sp a small{display:block;color:var(--mut);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sp .no{padding:14px;color:var(--mut)}
+#toast{position:fixed;z-index:80;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;display:flex;gap:12px;align-items:center;background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:9px;font-size:14px;transition:.18s ease;max-width:calc(100vw - 24px)}
+#toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto} #toast button{border:0;background:none;color:inherit;font-weight:600;text-decoration:underline;cursor:pointer;padding:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{#bar,#rail,#toast,#sp,.noprint{display:none!important}#pane{margin:0;padding:0}}
+</style>
+</head>
+<body>
+<noscript><p style="padding:80px 20px">Trang cần JavaScript. AI có thể đọc <a href="llms.txt">llms.txt</a>. / This page needs JavaScript; AI assistants can read <a href="llms.txt">llms.txt</a>.</p></noscript>
+<a class="skip" href="#pane" id="skip"></a>
+<header id="bar">
+  <button id="menu" class="ib only-m" aria-expanded="false" aria-controls="rail"><i class="ti ti-menu-2" aria-hidden="true"></i></button>
+  <a class="brand" href="#/huong-dan">vedu-stuffs</a>
+  <div class="search" role="search">
+    <i class="ti ti-search" aria-hidden="true"></i>
+    <input id="q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sp" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <kbd>Ctrl K</kbd>
+  </div>
+  <button id="lang" class="ib"></button>
+  <button id="theme" class="ib"><i class="ti ti-sun-moon" aria-hidden="true"></i></button>
+</header>
+<div id="sp" role="listbox" hidden></div>
+<div id="scrim" hidden></div>
+<nav id="rail"></nav>
+<main id="pane" tabindex="-1"></main>
+<div id="toast" role="status" aria-live="polite"><span></span><button hidden></button></div>
+
+<script src="js/core.js"></script>
+<script src="js/yccd.js"></script>
+<script src="js/data.js"></script>
+<script src="js/skill.js"></script>
+<script>
+(function () {
+'use strict';
+const V = window.VEDU, D = window.VDATA, Y = window.YCCD, K = window.VSKILL;
+const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const today = new Date().toISOString().slice(0, 10);
+
+/* ============================================================ TRẠNG THÁI */
+const KEY = 'vedu.v1', TKEY = 'vedu.tpl';
+const S = { lang: 'vi', theme: '', seen: 0, md: '', tb: 'auto', ylop: 10, checks: {}, ai: { loai: 'moi', lop: 10, sotiet: '1', bosach: 'Kết nối tri thức với cuộc sống', bai: '', kieu: 'gon', trinhbay: 'bang', ra: 'md', truong: '', to: '', giaovien: '', them: '', topics: [], yc: [] } };
+try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'), ai = Object.assign({}, S.ai, o.ai); Object.assign(S, o); S.ai = ai; if (!Array.isArray(ai.yc)) ai.yc = []; if (!Array.isArray(ai.topics)) ai.topics = []; } catch (e) {}
+let saveT; const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }, 250); };
+const t = k => { const x = D.UI[k]; return x ? x[S.lang === 'en' ? 1 : 0] : k; }, L = a => a[S.lang === 'en' ? 1 : 0] || a[0];
+const msg = s => S.lang === 'en' ? D.msgEn(s) : s;
+const dmy = d => d ? d.split('-').reverse().join('/') : '';
+const topic = id => Y.find(y => y[0] === id), topicName = y => [y[4], y[5]].filter(Boolean).join(': '), reqOf = id => { const i = id.lastIndexOf('.'), y = topic(id.slice(0, i)); return y && { id, t: y[7][+id.slice(i + 1) - 1] }; };
+S.ai.topics = S.ai.topics.filter(topic); S.ai.yc = S.ai.yc.filter(i => reqOf(i) && reqOf(i).t);
+
+/* ============================================================ TIỆN ÍCH GIAO DIỆN */
+let toastT; function toast(s, act, fn) { const b = $('#toast'), a = $('button', b); $('span', b).textContent = s; a.hidden = !act; if (act) { a.textContent = act; a.onclick = () => { b.classList.remove('on'); fn(); }; } b.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => b.classList.remove('on'), act ? 7000 : 2400); }
+async function copy(s) {
+  try { await navigator.clipboard.writeText(s); toast(t('copied')); return; } catch (e) {}
+  const a = document.createElement('textarea'); a.value = s; a.style.cssText = 'position:fixed;opacity:0'; document.body.append(a); a.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} a.remove(); toast(t(ok ? 'copied' : 'copyfail'));
+}
+const MIME = { docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', tex: 'application/x-tex', md: 'text/markdown', zip: 'application/zip' };
+function download(name, data) { const u = URL.createObjectURL(new Blob([data], { type: MIME[name.split('.').pop()] || 'application/octet-stream' })), a = document.createElement('a'); a.href = u; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); toast(t('x_done') + ' ' + name); }
+const slug = s => V.fold(String(s).replace(/\$[^$]*\$/g, '')).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
+/* Chữ có `mã`, **đậm**, $công thức$ */
+const rich = s => String(s).split(/(`[^`]+`|\*\*[^*]+\*\*|\$[^$]+\$)/).map((x, i) => !(i % 2) ? esc(x) : x[0] === '`' ? `<code>${esc(x.slice(1, -1))}</code>` : x[0] === '*' ? `<b>${rich(x.slice(2, -2))}</b>` : `<span data-tex="${esc(x.slice(1, -1))}">${esc(x.slice(1, -1))}</span>`).join('');
+let cdnFail = false;
+function mathify(r) { if (!window.katex) return; $$('[data-tex]', r).forEach(e => { try { window.katex.render(e.dataset.tex, e, { displayMode: !!e.dataset.d, throwOnError: false, strict: false }); } catch (x) {} e.removeAttribute('data-tex'); }); }
+window.addEventListener('load', () => { cdnFail = !window.katex; mathify($('#pane')); if (cdnFail && route()[0] === 'xuat') refreshExport(); });
+const seg = (bind, label, opts, val, extra) => `<div class="fld"><span class="lb" id="lb-${bind.replace('.', '-')}">${esc(label)}</span><div class="seg" role="radiogroup" aria-labelledby="lb-${bind.replace('.', '-')}">${opts.map(([v, n]) => `<label><input type="radio" name="${bind}" value="${esc(v)}" data-bind="${bind}"${String(v) === String(val) ? ' checked' : ''}><span>${esc(n)}</span></label>`).join('')}</div>${extra || ''}</div>`;
+const field = (bind, label, val, o) => { o = o || {}; const id = 'f-' + bind.replace('.', '-'); return `<div class="fld"><label class="lb" for="${id}">${esc(label)}</label>${o.area ? `<textarea class="in" id="${id}" rows="3" data-bind="${bind}" placeholder="${esc(o.ph || '')}">${esc(val)}</textarea>` : `<input class="in" id="${id}" type="${o.type || 'text'}"${o.type === 'number' ? ' min="1" max="20" inputmode="numeric"' : ''} data-bind="${bind}" value="${esc(val)}" placeholder="${esc(o.ph || '')}" autocomplete="off">`}</div>`; };
+const head = (title, lead) => `<h1>${esc(title)}</h1><p class="lead">${lead || ''}</p>`;
+const vi = html => `<div lang="vi">${html}</div>`, viNote = () => S.lang === 'en' ? ` ${esc(t('vionly'))}` : '';
+const badge = x => D.stale(x).length ? `<span class="bd w" title="${esc(t('stale_t'))}">${esc(t('stale'))}</span>` : '';
+const basisLinks = x => (x.vb || []).map(D.basis).map(b => b.doc ? `<a href="#/van-ban/${b.id}">${esc(b.doc.loai + ' ' + b.doc.so)}</a>` : esc(b.id)).join(', ');
+
+/* ============================================================ ĐIỀU HƯỚNG */
+const NAV = [['g_lam', [['ai', 'n_ai', 'message-2'], ['xuat', 'n_xuat', 'file-type-docx'], ['mau', 'n_mau', 'template']]], ['g_tra', [['quy-tac', 'n_quytac', 'list-check'], ['yccd', 'n_yccd', 'target'], ['van-ban', 'n_vanban', 'gavel'], ['ra-soat', 'n_rasoat', 'checklist']]], ['g_khac', [['huong-dan', 'n_huongdan', 'help-circle'], ['nhat-ky', 'n_nhatky', 'history']]]];
+const TITLE = {}; NAV.forEach(g => g[1].forEach(n => TITLE[n[0]] = n[1]));
+const route = () => decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/').filter(Boolean);
+function shell(cur) {
+  document.documentElement.lang = S.lang;
+  $('#skip').textContent = t('skip'); $('#q').placeholder = t('search'); $('#q').setAttribute('aria-label', t('search'));
+  $('#lang').textContent = S.lang === 'en' ? 'VI' : 'EN'; $('#lang').title = t('lang'); $('#lang').setAttribute('aria-label', t('lang')); $('#theme').title = t('theme'); $('#theme').setAttribute('aria-label', t('theme')); $('#menu').setAttribute('aria-label', t('menu')); $('#rail').setAttribute('aria-label', t('menu'));
+  $('#rail').innerHTML = NAV.map(([g, l]) => `<div><div class="gh">${esc(t(g))}</div>${l.map(([r, n, ic]) => `<a class="nv" href="#/${r}"${r === cur ? ' aria-current="page"' : ''}><i class="ti ti-${ic}" aria-hidden="true"></i>${esc(t(n))}</a>`).join('')}</div>`).join('') + `<div id="ver"><a href="#/nhat-ky">${esc(D.verText)}</a></div>`;
+}
+const setMenu = on => { document.body.classList.toggle('menu', on); $('#scrim').hidden = !on; $('#menu').setAttribute('aria-expanded', on); if (on) { const a = $('#rail a'); a && a.focus(); } };
+let lastPage = '';
+const pageHtml = r => PAGES[r[0]] ? PAGES[r[0]](r.slice(1)) : `<div class="wrap narrow">${head(t('notfound'))}</div>`;
+function render() {
+  let r = route();
+  if (!r.length) { r = [S.seen ? 'ai' : 'huong-dan']; history.replaceState(null, '', '#/' + r[0]); }
+  if (!S.seen) { S.seen = 1; save(); }
+  shell(r[0]); setMenu(false);
+  const p = $('#pane');
+  p.innerHTML = pageHtml(r);
+  document.title = (TITLE[r[0]] ? t(TITLE[r[0]]) + ' · ' : '') + 'vedu-stuffs';
+  if (AFTER[r[0]]) AFTER[r[0]](r.slice(1));
+  mathify(p);
+  const target = r[1] && document.getElementById('i-' + r[1]);
+  if (target) { target.scrollIntoView(); if (target.classList.contains('rule')) target.classList.add('on'); } else if (lastPage !== location.hash) window.scrollTo(0, 0);
+  if (lastPage && lastPage !== location.hash) p.focus({ preventScroll: true });
+  lastPage = location.hash;
+}
+/* Vẽ lại trang đang mở mà giữ con trỏ và chỗ cuộn */
+function redraw() {
+  const a = document.activeElement, sel = a && a !== document.body ? (a.id ? '#' + CSS.escape(a.id) : a.name ? `[name="${CSS.escape(a.name)}"]:checked` : a.dataset.act ? `[data-act="${a.dataset.act}"]` : '') : '', y = scrollY, r = route(), open = $$('details', $('#pane')).map(d => d.open), p = $('#pane');
+  p.innerHTML = pageHtml(r); $$('details', p).forEach((d, i) => { if (open[i] !== undefined) d.open = open[i]; });
+  if (AFTER[r[0]]) AFTER[r[0]](r.slice(1)); mathify(p);
+  if (sel) { const e = $(sel, p); e && e.focus({ preventScroll: true }); } window.scrollTo(0, y);
+}
+
+/* ============================================================ MẪU CỦA TRƯỜNG */
+let TPLF = null, tplErr = '', tplBusy = false, tplKeep = false;
+const b64 = u => { let s = ''; for (let i = 0; i < u.length; i += 32768) s += String.fromCharCode.apply(null, u.subarray(i, i + 32768)); return btoa(s); }, unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function loadTpl(bytes, name, over) {
+  tplErr = ''; tplBusy = true; redrawTpl();
+  try { const x = await V.readTemplate(bytes, name); if (over) { x.over = over; V.refresh(x); } x.bytes = bytes; TPLF = x; } catch (e) { tplErr = e.message; }
+  tplBusy = false; redrawTpl(true);
+}
+function keepTpl() { if (!tplKeep || !TPLF) { try { localStorage.removeItem(TKEY); } catch (e) {} return true; } try { localStorage.setItem(TKEY, JSON.stringify({ name: TPLF.name, over: TPLF.over, b: b64(TPLF.bytes) })); return true; } catch (e) { tplKeep = false; try { localStorage.removeItem(TKEY); } catch (x) {} return false; } }
+function redrawTpl(all) { const r = route()[0]; if (r !== 'ai' && r !== 'xuat') return; if (all && r === 'ai') return redraw(); const b = $('#tplbox'); if (b) b.outerHTML = tplBox(); if (all && r === 'xuat') { const g = $('#xseg'); if (g) g.hidden = !!TPLF; refreshExport(); } }
+function tplBox() {
+  const pick = (label, cls) => `<label style="display:inline-block"><input type="file" class="sr" id="f-tpl" accept=".docx,${MIME.docx}"><span class="btn sm ${cls || ''}"><i class="ti ti-file-upload" aria-hidden="true"></i>${esc(label)}</span></label>`;
+  let h = `<div class="drop" id="tplbox"><div class="lb">${esc(t('t_title'))}</div>`;
+  if (tplBusy) return h + `<p class="hint">${esc(t('t_reading'))}…</p></div>`;
+  if (tplErr) h += `<p class="hint" style="color:var(--bad)" role="alert">${esc(msg(tplErr))}</p>`;
+  if (!TPLF) return h + `<p class="hint" style="margin:0 0 9px">${esc(t('t_none'))} ${esc(t('t_local'))}</p>${pick(t('t_pick'))}</div>`;
+  const a = TPLF.anchors, opts = Object.entries(V.KEYNAME);
+  h += `<div class="row"><b style="font-weight:500;overflow-wrap:anywhere">${esc(TPLF.name)}</b><span class="hint" style="margin:0">${TPLF.acts} ${esc(t('t_acts'))}</span></div><div class="row" style="margin-top:8px">${pick(t('t_change'))}<button class="btn sm" data-act="tpl-del">${esc(t('t_remove'))}</button><label class="ck" style="padding:0;font-size:14px"><input type="checkbox" data-act="tpl-keep"${tplKeep ? ' checked' : ''}>${esc(t('t_remember'))}</label></div>`;
+  if (!a.length) return h + `<p class="hint">${esc(t('t_nothing'))}</p></div>`;
+  return h + `<details style="margin-top:8px"><summary>${esc(t('t_outline'))} (${a.length})</summary><p class="hint">${esc(t('t_fix'))}</p><div class="map" lang="vi" tabindex="0">${a.map(x => { const cu = x.key.startsWith('t:') ? x.key : V.customKey(x.title); return `<div class="${x.inHd && x.key !== 'hd' ? 'sub' : ''}${x.key === 'skip' ? ' off' : ''}"><span>${esc(x.title)}</span><select data-map="${x.id}" aria-label="${esc(x.title)}">${opts.map(([k, n]) => `<option value="${k}"${k === x.key ? ' selected' : ''}>${esc(n)}</option>`).join('')}<option value="${esc(cu)}"${x.key.startsWith('t:') ? ' selected' : ''}>${esc(t('t_custom'))}</option><option value="skip"${x.key === 'skip' ? ' selected' : ''}>${esc(t('t_skip'))}</option></select></div>`; }).join('')}</div></details></div>`;
+}
+async function takeFile(f) { if (!f) return; if (f.size > 15 * 1024 * 1024) { tplErr = 'File mẫu quá lớn (tối đa 15 MB).'; return redrawTpl(); } await loadTpl(new Uint8Array(await f.arrayBuffer()), f.name); if (!keepTpl()) { toast(t('t_big')); redrawTpl(); } }
+
+/* ============================================================ CÁC TRANG */
+const PAGES = {}, AFTER = {};
+PAGES['huong-dan'] = ([id]) => {
+  const cur = (D.HOWTO.find(h => h.id === id) || {}).nhom || 'chung', list = D.HOWTO.filter(h => (h.nhom || 'chung') === cur);
+  return `<div class="wrap narrow prose">${head(t('n_huongdan'), esc(t('tagline')) + '.')}<nav class="tabs" aria-label="${esc(t('n_huongdan'))}"><a href="#/huong-dan"${cur === 'chung' ? ' aria-current="page"' : ''}>${esc(t('hd_chung'))}</a><a href="#/huong-dan/vedu"${cur === 'vedu' ? ' aria-current="page"' : ''}>${esc(t('hd_vedu'))}</a></nav>${list.length > 3 ? `<p class="toc">${list.map(h => `<a href="#/huong-dan/${h.id}">${L([h.vi, h.en])[0]}</a>`).join('')}</p>` : ''}${list.map(h => `<section id="i-${h.id}"><h2>${L([h.vi, h.en])[0]}</h2>${L([h.vi, h.en])[1]}</section>`).join('')}</div>`;
+};
+AFTER['huong-dan'] = () => $$('#pane .cmd').forEach(c => { const b = document.createElement('button'); b.className = 'lnk'; b.dataset.act = 'copy-cmd'; b.textContent = t('copy'); c.append(b); });
+
+/* ---- AI prompt */
+const isWeb = /^https?:$/.test(location.protocol) && !/^(localhost|127\.|\[::1\])/.test(location.hostname), BASE = isWeb ? location.origin + location.pathname.replace(/[^/]*$/, '') : D.SITE;
+function promptOpts() { const a = S.ai, one = a.topics.map(topic); return Object.assign({}, a, { bai: a.bai.trim() || (one[0] ? one[0][5] || one[0][4] : ''), yc: a.yc.map(reqOf), khung: TPLF && a.loai !== 'phieu' && TPLF.anchors.length ? V.tplOutline(TPLF) : '', khungten: TPLF ? TPLF.name : '' }); }
+function aiLink() {
+  const o = promptOpts(), id = K.fileId(o.loai, o.kieu, o.ra);
+  return `Đọc ${BASE}ai/${id}.md rồi làm đúng theo đó. Lớp ${o.lop}, bài "${o.bai || '…'}"${o.loai === 'phieu' ? '' : `, ${o.sotiet || 1} tiết`}, bộ sách ${o.bosach}. Yêu cầu cần đạt: đọc ${BASE}ai/yccd-${o.lop}.md${o.yc.length ? ', các mã ' + o.yc.map(y => y.id).join(', ') : ''}.${o.loai !== 'phieu' && o.trinhbay === 'vanxuoi' ? ' Trình bày văn xuôi (trinhbay: vanxuoi).' : ''}${o.them.trim() ? ' Yêu cầu riêng: ' + o.them.trim() : ''}${o.khung ? '\n\nDùng khung sau của trường thay cho khung trong file, giữ nguyên tên và thứ tự đề mục:\n\n' + o.khung : ''}`;
+}
+const topicSelect = (id, first) => { let g = ''; const l = Y.filter(y => y[1] === +S.ai.lop); return `<select class="in" id="${id}" lang="vi"><option value="">${esc(first)}</option>${l.map(y => { const n = [y[2], y[3]].filter(Boolean).join(' · '), h = n !== g ? (g ? '</optgroup>' : '') + `<optgroup label="${esc(n)}">` : ''; g = n; return `${h}<option value="${y[0]}"${id === 'sel-topic' && S.ai.topics[0] === y[0] ? ' selected' : ''}>${esc(topicName(y).replace(/\$/g, ''))}</option>`; }).join('')}</optgroup></select>`; };
+PAGES.ai = () => {
+  const a = S.ai, ph = a.loai === 'phieu', one = topic(a.topics[0]);
+  return `<div class="wrap">${head(t('n_ai'), esc(t('a_intro')))}<div class="duo"><div class="stack">
+  <section class="card stack"><h2>${esc(t('a_lesson'))}</h2>
+    ${seg('ai.loai', t('a_type'), D.TPL.map(x => [x.id, S.lang === 'en' ? x.en : x.ten.replace('KHBD ', '').replace(/^./, c => c.toUpperCase())]), a.loai)}
+    ${seg('ai.lop', t('a_grade'), [6, 7, 8, 9, 10, 11, 12].map(n => [n, n]), a.lop)}
+    <div class="fld"><label class="lb" for="sel-topic">${esc(t('a_topic'))}</label>${topicSelect('sel-topic', t('a_topicnone'))}</div>
+    <div class="fld"><span class="lb">${esc(t('a_outcomes'))}</span>${a.topics.length ? `<div class="stack">${a.topics.map(topic).map(y => `<div class="yc" lang="vi"><div class="yh"><span>${esc(topicName(y).replace(/\$/g, ''))}</span><button class="ib" style="height:26px;min-width:26px;padding:0" data-act="topic-del" data-id="${y[0]}" aria-label="${esc(t('t_remove'))}"><i class="ti ti-x" aria-hidden="true"></i></button></div>${y[7].map((q, i) => { const id = y[0] + '.' + (i + 1); return `<label class="ck"><input type="checkbox" id="yc-${id}" data-yc="${id}"${a.yc.includes(id) ? ' checked' : ''}><span>${rich(q)}</span></label>`; }).join('')}</div>`).join('')}</div><div style="margin-top:8px">${topicSelect('add-topic', '+ ' + t('a_topicnone'))}</div>` : `<p class="hint" style="margin:0">${esc(t('a_nooutcome'))} <a href="#/yccd/${a.lop}">${esc(t('n_yccd'))}</a>.</p>`}</div>
+    <div class="g2" style="grid-template-columns:minmax(0,1fr) ${ph ? '' : '92px'}">${field('ai.bai', t('a_name'), a.bai, { ph: one ? (one[5] || one[4]).replace(/\$/g, '') : '' })}${ph ? '' : field('ai.sotiet', t('a_periods'), a.sotiet, { type: 'number' })}</div>
+  </section>
+  <section class="card stack"><h2>${esc(t('a_style'))}</h2>
+    ${ph ? '' : seg('ai.kieu', t('a_style'), [['gon', t('a_gon')], ['du', t('a_du')]], a.kieu, a.kieu === 'gon' ? `<p class="hint">${esc(t('a_gonnote'))} <a href="#/huong-dan/gon-du">${esc(t('n_huongdan'))}</a></p>` : '') + (TPLF ? '' : seg('ai.trinhbay', t('a_layout'), [['bang', t('a_bang')], ['vanxuoi', t('a_van')]], a.trinhbay))}
+    ${seg('ai.ra', t('a_return'), [['md', 'Markdown'], ['word', t('a_word')]], a.ra, a.ra === 'word' ? `<p class="hint">${esc(t('a_wordnote'))}</p>` : '')}
+    ${ph ? '' : tplBox()}
+  </section>
+  <details class="card"${a.truong || a.to || a.giaovien || a.them ? ' open' : ''}><summary>${esc(t('a_more'))}</summary><div class="stack" style="margin-top:12px"><div class="g2">${field('ai.truong', t('a_school'), a.truong, { ph: 'THPT …' })}${field('ai.to', t('a_dept'), a.to, { ph: 'Toán' })}${field('ai.giaovien', t('a_teacher'), a.giaovien)}${field('ai.bosach', t('a_book'), a.bosach)}</div>${field('ai.them', t('a_extra'), a.them, { area: 1, ph: t('a_extraph') })}</div></details>
+  </div><div class="stack sticky">
+  <section class="card stack"><div class="row" style="justify-content:space-between"><h2>${esc(t('a_preview'))}</h2><span class="hint" style="margin:0" id="plen"></span></div>
+    <div class="row"><button class="btn pri" data-act="copy-prompt"><i class="ti ti-copy" aria-hidden="true"></i>${esc(t('a_copy'))}</button><button class="btn" data-act="copy-link" title="${esc(t('a_linkd'))}"><i class="ti ti-link" aria-hidden="true"></i>${esc(t('a_link'))}</button></div>
+    <pre class="pre" id="prompt" lang="vi" tabindex="0"></pre>
+    ${a.ra === 'md' ? `<p class="hint">${esc(t('a_next'))}: <a href="#/xuat">${esc(t('n_xuat'))}</a></p>` : ''}</section>
+  <section class="card"><h3>${esc(t('a_skillt'))}</h3><p class="hint" style="margin-bottom:12px">${esc(t('a_skilld'))} <a href="#/huong-dan/vedu">${esc(t('n_huongdan'))}</a></p><button class="btn" data-act="skill"><i class="ti ti-download" aria-hidden="true"></i>${esc(t('a_skill'))}</button></section>
+  </div></div></div>`;
+};
+let PROMPT = '';
+function updatePrompt() { const e = $('#prompt'); if (!e) return; PROMPT = D.buildPrompt(promptOpts()); e.textContent = PROMPT; $('#plen').textContent = PROMPT.length.toLocaleString(S.lang === 'en' ? 'en' : 'vi') + ' ' + t('a_chars'); }
+AFTER.ai = updatePrompt;
+
+/* ---- Xuất file */
+let MODEL = null;
+PAGES.xuat = () => `<div class="wrap">${head(t('n_xuat'), esc(t('x_intro')))}<div class="duo"><div class="stack">
+  <section class="card"><div class="row" style="justify-content:space-between;margin-bottom:8px"><label class="lb" style="margin:0" for="md">${esc(t('x_src'))}</label><div class="row"><button class="lnk" data-act="x-sample">${esc(t('x_sample'))}</button><label style="display:inline-block"><input type="file" class="sr" id="f-md" accept=".md,.markdown,.txt,text/plain"><span class="lnk">${esc(t('x_open'))}</span></label><button class="lnk" data-act="x-clear">${esc(t('x_clear'))}</button></div></div>
+  <textarea class="in md-in" id="md" lang="vi" spellcheck="false" placeholder="${esc(t('x_ph'))}">${esc(S.md)}</textarea></section>${tplBox()}</div>
+  <div class="stack"><section class="card stack"><div class="row"><button class="btn pri" data-act="x-docx"><i class="ti ti-file-type-docx" aria-hidden="true"></i>${esc(t('x_docx'))}</button><button class="btn" data-act="x-tex"><i class="ti ti-tex" aria-hidden="true"></i>${esc(t('x_tex'))}</button></div>
+  <div id="xseg"${TPLF ? ' hidden' : ''}>${seg('tb', t('a_layout'), [['auto', t('x_auto')], ['bang', t('a_bang')], ['vanxuoi', t('a_van')]], S.tb)}</div><div id="xmsg" aria-live="polite"></div></section>
+  <section><h2 style="margin-bottom:10px">${esc(t('x_prev'))}</h2><div id="xprev"></div></section></div></div></div>`;
+const tbOpt = () => ({ ver: D.verText, trinhbay: S.tb === 'auto' ? undefined : S.tb });
+function refreshExport() {
+  const box = $('#xprev'); if (!box) return;
+  const src = S.md.trim(), btn = $$('[data-act=x-docx],[data-act=x-tex]'); let m = '', list = [];
+  if (!src) { MODEL = null; btn.forEach(b => b.disabled = true); $('#xmsg').innerHTML = ''; box.innerHTML = `<p class="hint">${esc(t('x_empty'))}</p>`; return; }
+  try { MODEL = V.parse(S.md); list = V.check(MODEL, TPLF); } catch (e) { MODEL = null; list = [{ lv: 'err', msg: e.message }]; }
+  if (MODEL && TPLF) try { V.fillTemplate(TPLF, MODEL, { ver: D.verText }).warnings.forEach(w => list.push({ lv: 'warn', msg: w })); } catch (e) { list.push({ lv: 'err', msg: e.message }); }
+  btn.forEach(b => b.disabled = !MODEL || !MODEL.root.kids.length && !MODEL.root.blocks.length);
+  const pv = MODEL && D.parseVer(MODEL.meta.vedu); let old = '';
+  if (pv && pv.vb < D.VER.vb) { const ch = D.changesSince(pv.vb); old = `<div class="note w" style="margin-bottom:10px"><p>${esc(t('x_old'))} <b>v${esc(pv.web)} · VB ${esc(pv.vb)}</b>. ${esc(t('x_oldnow'))} <b>${esc(D.verText)}</b>.</p><p>${ch.length ? esc(t('x_olddocs')) + ': ' + [...new Set(ch.map(c => c.id))].map(id => D.docOf(id)).filter(Boolean).map(d => esc(d.so)).join(', ') + '. ' : esc(t('diff_none')) + ' '}<a href="#/van-ban/tu/${esc(pv.vb)}">${esc(t('x_oldsee'))}</a></p></div>`; }
+  const ic = { err: 'circle-x', warn: 'alert-triangle', info: 'info-circle', ok: 'circle-check' };
+  if (!list.length) list = [{ lv: 'ok', msg: t('x_ok') }];
+  if (MODEL) { let acts = 0; V.walkSec(MODEL.root, k => { if (k.key === 'hd') acts++; }); m = `<p class="hint" style="margin:0 0 6px">${MODEL.stats.math} ${esc(t('x_eq'))}, ${acts} ${esc(t('x_acts'))}${TPLF ? `. ${esc(t('x_tplused'))} ${esc(TPLF.name)}` : ''}</p>`; }
+  $('#xmsg').innerHTML = old + m + `<ul class="msgs">${list.map(x => `<li class="${x.lv}"><i class="ti ti-${ic[x.lv]}" aria-hidden="true"></i><span>${esc(x.lv === 'ok' ? x.msg : msg(x.msg))}</span></li>`).join('')}</ul>`;
+  box.innerHTML = (cdnFail ? `<p class="note" style="margin-bottom:10px">${esc(t('cdn'))}</p>` : '') + (TPLF ? `<p class="hint" style="margin:0 0 10px">${esc(t('x_prevtpl'))}</p>` : '') + (MODEL ? `<div class="paper" lang="vi">${V.toHtml(MODEL, tbOpt())}</div>` : ''); mathify(box);
+}
+AFTER.xuat = refreshExport;
+const fname = (m, ext) => (m.meta.loai === 'phieu' ? 'phieu-hoc-tap' : 'giao-an') + (m.meta.lop ? '-' + slug(m.meta.lop) : '') + (m.meta.bai ? '-' + slug(m.meta.bai) : '') + '.' + ext;
+function exportFile(kind) {
+  if (!MODEL) return;
+  try { download(fname(MODEL, kind), kind === 'tex' ? V.toTex(MODEL, tbOpt()) : TPLF ? V.fillTemplate(TPLF, MODEL, { ver: D.verText }).bytes : V.toDocx(MODEL, tbOpt())); } catch (e) { toast(t('x_fail') + ': ' + msg(e.message)); }
+}
+const setMd = s => { S.md = s; save(); const e = $('#md'); if (e) e.value = s; refreshExport(); };
+
+/* ---- Mẫu */
+let mk = { kieu: 'gon', trinhbay: 'bang', vd: '1' };
+PAGES.mau = ([id]) => {
+  const x = D.TPL.find(q => q.id === id) || D.TPL[0], md = D.tplMd(x.id, { kieu: x.id === 'phieu' ? 'gon' : mk.kieu, trinhbay: mk.trinhbay, vd: mk.vd === '1' }), m = V.parse(md);
+  return `<div class="wrap">${head(t('n_mau'), viNote())}<nav class="tabs" aria-label="${esc(t('n_mau'))}">${D.TPL.map(q => `<a href="#/mau/${q.id}"${q === x ? ' aria-current="page"' : ''}>${esc(S.lang === 'en' ? q.en : q.ten)}</a>`).join('')}</nav>
+  <div class="duo"><div class="stack sticky"><p style="margin:0">${esc(x.mo)}</p>
+  ${seg('mk.vd', t('n_mau'), [['1', t('m_sample')], ['0', t('m_blank')]], mk.vd, `<p class="hint">${mk.vd === '1' ? esc(x.vd) : ''}</p>`)}
+  ${x.id === 'phieu' ? '' : seg('mk.kieu', t('a_style'), [['gon', t('a_gon')], ['du', t('a_du')]], mk.kieu) + seg('mk.trinhbay', t('a_layout'), [['bang', t('a_bang')], ['vanxuoi', t('a_van')]], mk.trinhbay)}
+  <div class="row"><button class="btn pri" data-act="m-get" data-k="docx" data-id="${x.id}">${esc(t('x_docx'))}</button><button class="btn" data-act="m-get" data-k="tex" data-id="${x.id}">${esc(t('x_tex'))}</button><button class="btn" data-act="m-get" data-k="md" data-id="${x.id}">${esc(t('download'))} .md</button></div>
+  <div class="row"><button class="lnk" data-act="m-copy" data-id="${x.id}">${esc(t('copy'))} Markdown</button><button class="lnk" data-act="m-use" data-id="${x.id}">${esc(t('m_use'))}</button></div>
+  <p class="src">${esc(t('m_based'))}: ${basisLinks(x)} ${badge(x)}</p></div>
+  <div class="paper" lang="vi">${V.toHtml(m, {})}</div></div></div>`;
+};
+const mkMd = id => D.tplMd(id, { kieu: id === 'phieu' ? 'gon' : mk.kieu, trinhbay: mk.trinhbay, vd: mk.vd === '1' });
+
+/* ---- Quy tắc */
+const exBox = (cls, title, src, code) => { const h = V.snip(src); return `<div class="ex ${cls}"><div class="t">${esc(title)}</div><div class="b">${code ? `<pre>${esc(src)}</pre>${h.trim() ? '<div style="margin-top:12px">' + h + '</div>' : ''}` : h}</div></div>`; };
+const ruleHtml = x => `<article class="rule" id="i-${x.id}"><div class="rh"><a class="id" href="#/quy-tac/${x.id}">${x.id}</a><h3 lang="vi">${esc(x.ten)}</h3><span class="bd ${x.loai}">${esc(L(D.LOAI[x.loai]))}</span>${badge(x)}</div>${vi(`<p style="max-width:76ch">${rich(x.vi)}</p>${x.khong || x.nen ? `<div class="cmp">${x.khong ? exBox('n', t('rule_dont'), x.khong, x.code) : ''}${x.nen ? exBox('y', t('rule_do'), x.nen, x.code) : ''}</div>` : ''}`)}${x.vb ? `<p class="src">${esc(t(x.loai === 'qd' ? 'rule_basis' : 'rule_rel'))}: ${basisLinks(x)}</p>` : ''}</article>`;
+PAGES['quy-tac'] = ([a]) => { const g = a && D.GROUPS[a.slice(0, 2)] ? a.slice(0, 2) : 'KH'; return `<div class="wrap narrow">${head(t('n_quytac'), `${D.RULES.length} ${esc(t('n_quytac').toLowerCase())}.${viNote()}`)}<nav class="tabs" aria-label="${esc(t('n_quytac'))}">${Object.entries(D.GROUPS).map(([k, n]) => `<a href="#/quy-tac/${k}"${k === g ? ' aria-current="page"' : ''}>${esc(L(n))}</a>`).join('')}</nav>${D.RULES.filter(x => x.g === g).map(ruleHtml).join('')}</div>`; };
+
+/* ---- Yêu cầu cần đạt */
+let yq = '';
+PAGES.yccd = ([lop]) => {
+  if (lop && +lop.split('.')[0] >= 6 && +lop.split('.')[0] <= 12) S.ylop = +lop.split('.')[0];
+  const dr = D.docOf('dtct');
+  return `<div class="wrap narrow">${head(t('n_yccd'), esc(t('y_intro')))}<p class="note w">${esc(t('y_draft'))} <a href="#/van-ban/${dr.id}">${esc(t('y_draftlink'))}</a></p>
+  <div class="row" style="margin:18px 0 6px;align-items:flex-end;gap:14px">${seg('ylop', t('y_grade'), [6, 7, 8, 9, 10, 11, 12].map(n => [n, n]), S.ylop)}<div style="flex:1 1 220px"><label class="sr" for="yq">${esc(t('y_filter'))}</label><input class="in" id="yq" type="search" placeholder="${esc(t('y_filter'))}" value="${esc(yq)}" autocomplete="off"></div></div><div id="ylist" lang="vi"></div><div class="dock" id="ydock"></div></div>`;
+};
+function drawY() {
+  const q = V.fold(yq), pg = t('y_page'); let m = '', n = '', h = '';
+  Y.filter(y => y[1] === +S.ylop).forEach(y => {
+    const hd = !q || V.fold(topicName(y)).includes(q), rs = y[7].map((s, i) => [y[0] + '.' + (i + 1), s]).filter(x => hd || V.fold(x[1]).includes(q)); if (!rs.length) return;
+    if (y[2] !== m) { h += `<h2 style="margin-top:26px">${esc(y[2])}</h2>`; m = y[2]; n = ''; }
+    if (y[3] && y[3] !== n) { h += `<p style="color:var(--mut);margin:4px 0 8px">${esc(y[3])}</p>`; n = y[3]; }
+    h += `<section class="topic" id="i-${y[0]}"><div class="row" style="justify-content:space-between;flex-wrap:nowrap;align-items:baseline"><h3>${rich(topicName(y))}</h3><span class="row" style="flex:none;gap:4px 12px"><span class="hint" style="margin:0" lang="${S.lang}">${esc(pg)} ${y[6]}</span><button class="lnk" data-act="y-all" data-id="${y[0]}" lang="${S.lang}">${esc(t(y[7].every((s, i) => S.ai.yc.includes(y[0] + '.' + (i + 1))) ? 'none' : 'all'))}</button></span></div>${rs.map(([id, s]) => `<label class="ck"><input type="checkbox" id="yc-${id}" data-yc="${id}"${S.ai.yc.includes(id) ? ' checked' : ''}><span class="id">${id}</span><span>${rich(s)}</span></label>`).join('')}</section>`;
+  });
+  $('#ylist').innerHTML = h || `<p class="hint" lang="${S.lang}">${esc(t('noresult'))}</p>`; mathify($('#ylist')); dockY();
+}
+const dockY = () => { const n = S.ai.yc.length; $('#ydock').innerHTML = `<span aria-live="polite"><b>${n}</b> ${esc(t('y_picked'))}</span><button class="btn pri sm" data-act="y-go"${n ? '' : ' disabled'}>${esc(t('y_toprompt'))}</button><button class="btn sm" data-act="y-copy"${n ? '' : ' disabled'}>${esc(t('y_copy'))}</button>${n ? `<button class="lnk" data-act="y-none">${esc(t('none'))}</button>` : ''}`; };
+AFTER.yccd = drawY;
+/* giữ danh sách nội dung khớp với các câu đã tích */
+function syncTopics() { const ids = [...new Set(S.ai.yc.map(i => i.slice(0, i.lastIndexOf('.'))))].sort(); S.ai.topics = S.ai.topics.filter(x => ids.includes(x)).concat(ids.filter(x => !S.ai.topics.includes(x))); }
+const setTopicAll = (id, on) => { const y = topic(id), l = y[7].map((s, i) => id + '.' + (i + 1)); S.ai.yc = S.ai.yc.filter(x => !l.includes(x)).concat(on ? l : []).sort(); };
+
+/* ---- Văn bản */
+const daysOld = d => (Date.parse(today) - Date.parse(d)) / 864e5;
+const status = d => d.tt === 'hl' && d.hl > today ? t('tt_ch') : t('tt_' + d.tt);
+const docHtml = d => { const used = D.RULES.concat(D.TPL).filter(x => (x.vb || []).some(b => D.basis(b).id === d.id)), rel = (l, k) => l && l.length ? `<div><dt>${esc(t(k))}</dt><dd>${l.map(i => `<a href="#/van-ban/${i}">${esc(D.docOf(i).so)}</a>`).join(', ')}</dd></div>` : '';
+  return `<article class="doc" id="i-${d.id}"><div class="row" style="gap:6px 10px"><h3 lang="vi">${esc(d.loai === 'Dự thảo' ? d.so : d.loai + ' ' + d.so)}</h3><span class="bd${d.tt === 'dt' ? ' w' : ''}">${esc(status(d))}</span>${d.xm ? `<span class="bd w">${esc(t('xm'))}</span>` : ''}</div>
+  <p lang="vi" style="font-weight:500;margin:4px 0 0">${esc(d.ten)}</p><dl><div><dt>${esc(t('d_issued'))}</dt><dd>${dmy(d.ngay)}</dd></div>${d.hl ? `<div><dt>${esc(t('d_from'))}</dt><dd>${dmy(d.hl)}</dd></div>` : ''}<div><dt>${esc(t('d_checked'))}</dt><dd>${dmy(d.kt)}</dd></div>${rel(d.sua, 'd_amended')}${rel(d.suacho, 'd_amends')}</dl>
+  ${daysOld(d.kt) > 183 ? `<p class="note w">${esc(t('d_oldcheck'))}</p>` : ''}<p lang="vi">${esc(d.tom)}</p><p><b style="font-weight:500">${esc(t('d_math'))}:</b> <span lang="vi">${esc(d.toan)}</span></p>${d.ghi ? `<p class="hint" lang="vi" style="margin-bottom:10px">${esc(d.ghi)}</p>` : ''}
+  <div class="row">${d.src.map(s => `<a class="btn sm" href="${esc(s[1])}" target="_blank" rel="noopener noreferrer"><i class="ti ti-external-link" aria-hidden="true"></i>${esc(t(s[2] ? 'd_open' : 'd_second'))}: <span lang="vi">${esc(s[0])}</span></a>`).join('')}</div>
+  ${used.length ? `<p class="src">${esc(t('d_used'))}: ${used.map(x => `<a href="#/${x.g ? 'quy-tac' : 'mau'}/${x.id}">${esc(x.g ? x.id : x.ten)}</a>`).join(', ')}</p>` : ''}</article>`; };
+const affected = ids => D.RULES.concat(D.TPL).filter(x => (x.vb || []).some(b => ids.includes(D.basis(b).id)));
+const changeList = ch => `<ul lang="vi">${ch.map(c => { const d = D.docOf(c.id); return `<li><span lang="${S.lang}">${esc(t('k_' + c.kind))}</span>: ${d ? `<a href="#/van-ban/${d.id}">${esc(d.loai === 'Dự thảo' ? d.so : d.loai + ' ' + d.so)}</a>` : esc(c.id)}. ${esc(c.note)}</li>`; }).join('')}</ul>`;
+const affHtml = ch => { const l = affected(ch.map(c => c.id)); return l.length ? `<p class="src">${esc(t('l_affect'))}: ${l.map(x => `<a href="#/${x.g ? 'quy-tac' : 'mau'}/${x.id}">${esc(x.g ? x.id : x.ten)}</a>`).join(', ')}</p>` : ''; };
+PAGES['van-ban'] = ([a, b]) => {
+  if (a === 'tu') { const d = /^\d{4}-\d{2}-\d{2}$/.test(b || '') ? b : D.VER.vb, ch = D.changesSince(d); return `<div class="wrap narrow">${head(`${t('diff_t')} ${dmy(d)}`, `${esc(t('x_oldnow'))} ${esc(D.verText)}.`)}${ch.length ? changeList(ch) + affHtml(ch) : `<p>${esc(t('diff_none'))}</p>`}<p><a href="#/van-ban">${esc(t('n_vanban'))}</a></p></div>`; }
+  return `<div class="wrap narrow">${head(t('n_vanban'), `${esc(t('d_intro'))}${viNote()}`)}${D.DOCS.map(docHtml).join('')}</div>`;
+};
+PAGES['nhat-ky'] = () => `<div class="wrap narrow">${head(t('n_nhatky'))}${D.LOG.map((l, i) => { const ch = l.vbdoi.map(([id, kind, note]) => ({ id, kind, note })); return `<section class="doc" id="i-${l.v}"><h2>v${esc(l.v)} · VB ${esc(l.vb)}</h2><p class="hint" style="margin:2px 0 10px">${dmy(l.ngay)}</p><ul>${(S.lang === 'en' ? l.doien : l.doi).map(x => `<li>${esc(x)}</li>`).join('')}</ul>${ch.length ? `<details><summary>${esc(t('l_docs'))} (${ch.length})</summary>${changeList(ch)}${i < D.LOG.length - 1 ? affHtml(ch) : ''}</details>` : ''}<p><a href="#/van-ban/tu/${l.vb}">${esc(t('l_compare'))}</a></p></section>`; }).join('')}</div>`;
+
+/* ---- Rà soát */
+PAGES['ra-soat'] = () => { const all = D.CHECK.reduce((n, c) => n + c[1].length, 0), done = D.CHECK.reduce((n, c, i) => n + c[1].filter((x, j) => S.checks[i + '.' + j]).length, 0);
+  return `<div class="wrap narrow">${head(t('n_rasoat'), viNote())}<section><div class="row" style="justify-content:space-between"><h2>${esc(t('r_check'))}</h2><span class="row"><span class="hint" style="margin:0" aria-live="polite" id="rdone">${done}/${all} ${esc(t('r_done'))}</span><button class="lnk" data-act="r-reset">${esc(t('r_reset'))}</button></span></div><div class="g2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:8px" lang="vi">${D.CHECK.map((c, i) => `<div><h3 style="margin:8px 0 4px">${esc(c[0])}</h3>${c[1].map((x, j) => `<label class="ck"><input type="checkbox" id="ck-${i}-${j}" data-ck="${i}.${j}"${S.checks[i + '.' + j] ? ' checked' : ''}><span>${esc(x)}</span></label>`).join('')}</div>`).join('')}</div></section>
+  <section style="margin-top:34px"><h2 style="margin-bottom:8px">${esc(t('r_pit'))}</h2><div class="scroll"><table class="tbl" lang="vi"><thead lang="${S.lang}"><tr><th>${esc(t('r_pit'))}</th><th>${esc(t('r_fix'))}</th><th>${esc(t('r_rule'))}</th></tr></thead><tbody>${D.PITFALLS.map(p => `<tr><td>${esc(p[0])}</td><td>${esc(p[1])}</td><td style="white-space:nowrap"><a href="#/quy-tac/${p[2]}">${p[2]}</a></td></tr>`).join('')}</tbody></table></div></section></div>`; };
+
+/* ============================================================ TÌM KIẾM */
+let IDX = null, hits = [], hi = 0; const sp = $('#sp'), qi = $('#q');
+const plain = s => String(s).replace(/[$`*]/g, '').replace(/\\(?:text|mathbb|overrightarrow|widehat|frac)\b/g, '').replace(/[{}\\]/g, '');
+function index() {
+  const l = [], add = (k, title, sub, href, more, w) => l.push({ k, title: plain(title), sub: plain(sub), href, a: V.fold(plain(title)), b: V.fold(plain(sub + ' ' + (more || ''))), w: w || 0 });
+  NAV.forEach(g => g[1].forEach(n => add('', t(n[1]), '', '#/' + n[0], '', 3)));
+  D.RULES.forEach(x => add(t('n_quytac'), x.ten, x.vi, '#/quy-tac/' + x.id, x.id + ' ' + L(D.LOAI[x.loai]), 1));
+  D.TPL.forEach(x => add(t('n_mau'), S.lang === 'en' ? x.en : x.ten, x.mo, '#/mau/' + x.id, x.vd, 1));
+  D.DOCS.forEach(x => add(t('n_vanban'), x.loai + ' ' + x.so, x.ten, '#/van-ban/' + x.id, x.tom + x.toan, 1));
+  D.HOWTO.forEach(x => add(t('n_huongdan'), L([x.vi, x.en])[0], '', '#/huong-dan/' + x.id, L([x.vi, x.en])[1].replace(/<[^>]+>/g, ' ')));
+  D.PITFALLS.forEach(x => add(t('n_rasoat'), x[0], x[1], '#/quy-tac/' + x[2]));
+  Y.forEach(y => add(`${t('y_grade')} ${y[1]}`, topicName(y), y[7].join(' '), '#/yccd/' + y[0], y[2] + ' ' + y[3] + ' ' + y[0]));
+  return l;
+}
+function search() {
+  const q = V.fold(qi.value), ws = q.split(' ').filter(Boolean); if (!q) return closeS();
+  IDX = IDX || index();
+  hits = IDX.map(x => { let s = x.w; for (const w of ws) { if (x.a.includes(w)) s += 5; else if (x.b.includes(w)) s += 1; else return null; } if (x.a.startsWith(q)) s += 6; else if (x.a.includes(q)) s += 4; else if (x.b.includes(q)) s += 2; return { x, s }; }).filter(Boolean).sort((a, b) => b.s - a.s).slice(0, 30).map(o => o.x); hi = 0;
+  sp.innerHTML = hits.length ? hits.map((x, i) => `<a role="option" id="h-${i}" aria-selected="${!i}" tabindex="-1" href="${x.href}"><span class="k">${esc(x.k)}</span><span>${esc(x.title)}${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</span></a>`).join('') : `<div class="no">${esc(t('noresult'))}</div>`;
+  sp.hidden = false; qi.setAttribute('aria-expanded', 'true'); hits.length ? qi.setAttribute('aria-activedescendant', 'h-0') : qi.removeAttribute('aria-activedescendant');
+}
+function closeS() { sp.hidden = true; qi.setAttribute('aria-expanded', 'false'); qi.removeAttribute('aria-activedescendant'); }
+const go = h => { closeS(); qi.value = ''; qi.blur(); if (location.hash === h) render(); else location.hash = h; };
+
+/* ============================================================ SỰ KIỆN */
+const ACT = {
+  'copy-cmd': e => copy($('code', e.parentNode).textContent), 'copy-prompt': () => copy(PROMPT), 'copy-link': () => copy(aiLink()),
+  skill: () => { const f = K.skillFiles(); download('vedu.zip', V.zip(Object.keys(f).map(n => ({ name: 'vedu/' + n, data: f[n] })))); },
+  'topic-del': e => { const id = e.dataset.id; S.ai.topics = S.ai.topics.filter(x => x !== id); setTopicAll(id, false); save(); redraw(); },
+  'tpl-del': () => { TPLF = null; tplErr = ''; tplKeep = false; keepTpl(); redrawTpl(true); },
+  'x-docx': () => exportFile('docx'), 'x-tex': () => exportFile('tex'), 'x-sample': () => { const old = S.md; setMd(D.tplMd('moi', { vd: 1 })); if (old.trim()) toast(t('x_sample'), t('x_undo'), () => setMd(old)); },
+  'x-clear': () => { const old = S.md; if (!old) return; setMd(''); $('#md').focus(); toast(t('x_cleared'), t('x_undo'), () => setMd(old)); },
+  'm-get': e => { const md = mkMd(e.dataset.id), m = V.parse(md), k = e.dataset.k, n = (mk.vd === '1' ? 'vi-du-' : 'mau-') + e.dataset.id + (e.dataset.id === 'phieu' ? '' : '-' + mk.kieu) + '.' + k; download(n, k === 'md' ? md : k === 'tex' ? V.toTex(m, { ver: D.verText }) : V.toDocx(m, { ver: D.verText })); },
+  'm-copy': e => copy(mkMd(e.dataset.id)), 'm-use': e => { const old = S.md; S.md = mkMd(e.dataset.id); save(); location.hash = '#/xuat'; if (old.trim() && old !== S.md) setTimeout(() => toast(t('m_use'), t('x_undo'), () => setMd(old)), 60); },
+  'y-all': e => { const id = e.dataset.id, y = topic(id); setTopicAll(id, !y[7].every((s, i) => S.ai.yc.includes(id + '.' + (i + 1)))); syncTopics(); save(); const s = scrollY; drawY(); window.scrollTo(0, s); const b = $(`[data-act=y-all][data-id="${id}"]`); b && b.focus({ preventScroll: true }); },
+  'y-none': () => { const old = [S.ai.yc, S.ai.topics]; S.ai.yc = []; S.ai.topics = []; save(); drawY(); toast(t('none'), t('x_undo'), () => { S.ai.yc = old[0]; S.ai.topics = old[1]; save(); if (route()[0] === 'yccd') drawY(); }); },
+  'y-copy': () => copy(S.ai.yc.map(reqOf).map(y => '- ' + y.t).join('\n')), 'y-go': () => { S.ai.lop = topic(S.ai.topics[0])[1]; S.ai.bai = ''; save(); location.hash = '#/ai'; },
+  'r-reset': () => { S.checks = {}; save(); redraw(); }
+};
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (b && b.tagName === 'BUTTON' && ACT[b.dataset.act]) { ACT[b.dataset.act](b); return; }
+  if (!e.target.closest('#sp,.search')) closeS();
+  const a = e.target.closest('#sp a'); if (a) { e.preventDefault(); go(a.getAttribute('href')); return; }
+  if (e.target.closest('#rail a')) setMenu(false);
+});
+$('#skip').addEventListener('click', e => { e.preventDefault(); $('#pane').focus(); });
+$('#menu').addEventListener('click', () => setMenu(!document.body.classList.contains('menu'))); $('#scrim').addEventListener('click', () => setMenu(false));
+$('#lang').addEventListener('click', () => { S.lang = S.lang === 'en' ? 'vi' : 'en'; IDX = null; save(); shell(route()[0]); redraw(); document.title = (TITLE[route()[0]] ? t(TITLE[route()[0]]) + ' · ' : '') + 'vedu-stuffs'; });
+$('#theme').addEventListener('click', () => { S.theme = document.documentElement.classList.toggle('dark') ? 'dark' : 'light'; save(); });
+let mdT;
+document.addEventListener('input', e => {
+  const x = e.target; if (x === qi) return search();
+  if (x.id === 'md') { S.md = x.value; clearTimeout(mdT); mdT = setTimeout(() => { save(); refreshExport(); }, 250); return; }
+  if (x.id === 'yq') { yq = x.value; drawY(); return; }
+  if (x.dataset.bind && x.dataset.bind.startsWith('ai.') && /^(text|number|textarea)$/.test(x.type)) { S.ai[x.dataset.bind.slice(3)] = x.value; save(); updatePrompt(); }
+});
+document.addEventListener('change', async e => {
+  const x = e.target, b = x.dataset.bind;
+  if (x.type === 'radio' && b) {
+    const [o, k] = b.split('.');
+    if (o === 'ai') { if (k === 'lop' && +x.value !== +S.ai.lop) { S.ai.topics = []; S.ai.yc = []; } S.ai[k] = k === 'lop' ? +x.value : x.value; save(); redraw(); }
+    else if (o === 'mk') { mk[k] = x.value; redraw(); }
+    else if (o === 'tb') { S.tb = x.value; save(); refreshExport(); }
+    else if (o === 'ylop') { S.ylop = +x.value; save(); history.replaceState(null, '', '#/yccd/' + S.ylop); lastPage = location.hash; drawY(); }
+  } else if (x.id === 'sel-topic') { S.ai.topics = x.value ? [x.value] : []; S.ai.yc = []; if (x.value) setTopicAll(x.value, true); save(); redraw(); }
+  else if (x.id === 'add-topic') { if (x.value && !S.ai.topics.includes(x.value)) { S.ai.topics.push(x.value); setTopicAll(x.value, true); save(); redraw(); } }
+  else if (x.dataset.yc) { const id = x.dataset.yc; S.ai.yc = S.ai.yc.filter(i => i !== id).concat(x.checked ? id : []).sort(); if (route()[0] === 'yccd') { syncTopics(); dockY(); const y = topic(id.slice(0, id.lastIndexOf('.'))), a = $(`[data-act=y-all][data-id="${y[0]}"]`); if (a) a.textContent = t(y[7].every((s, i) => S.ai.yc.includes(y[0] + '.' + (i + 1))) ? 'none' : 'all'); } else updatePrompt(); save(); }
+  else if (x.dataset.ck) { S.checks[x.dataset.ck] = x.checked ? 1 : 0; save(); const n = $$('[data-ck]'); $('#rdone').textContent = `${n.filter(c => c.checked).length}/${n.length} ${t('r_done')}`; }
+  else if (x.dataset.map) { TPLF.over[x.dataset.map] = x.value; V.refresh(TPLF); keepTpl(); const s = $('.map').scrollTop, id = x.dataset.map; if (route()[0] === 'ai') redraw(); else { redrawTpl(); $('#tplbox details').open = true; refreshExport(); } $('.map').scrollTop = s; const f = $(`[data-map="${id}"]`); f && f.focus({ preventScroll: true }); }
+  else if (x.dataset.act === 'tpl-keep') { tplKeep = x.checked; if (!keepTpl()) { x.checked = false; toast(t('t_big')); } }
+  else if (x.id === 'f-tpl') { const f = x.files[0]; x.value = ''; await takeFile(f); }
+  else if (x.id === 'f-md') { const f = x.files[0]; x.value = ''; if (f) { const old = S.md, s = await f.text(); setMd(s); if (old.trim()) toast(f.name, t('x_undo'), () => setMd(old)); } }
+});
+const dropOf = e => e.target.closest && e.target.closest('#tplbox');
+document.addEventListener('dragover', e => { if (dropOf(e)) { e.preventDefault(); $('#tplbox').classList.add('over'); } });
+document.addEventListener('dragleave', e => { const d = dropOf(e); if (d) d.classList.remove('over'); });
+document.addEventListener('drop', e => { if (dropOf(e)) { e.preventDefault(); $('#tplbox').classList.remove('over'); takeFile(e.dataTransfer.files[0]); } });
+qi.addEventListener('focus', () => qi.value && search());
+qi.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { if (sp.hidden) qi.blur(); closeS(); return; } if (sp.hidden || !hits.length) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); $(`#h-${hi}`).setAttribute('aria-selected', 'false'); hi = (hi + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length; const h = $(`#h-${hi}`); h.setAttribute('aria-selected', 'true'); h.scrollIntoView({ block: 'nearest' }); qi.setAttribute('aria-activedescendant', h.id); }
+  else if (e.key === 'Enter') { e.preventDefault(); go(hits[hi].href); }
+});
+document.addEventListener('keydown', e => {
+  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' || e.key === '/' && !typing) { e.preventDefault(); qi.focus(); qi.select(); }
+  if (e.key === 'Escape' && document.body.classList.contains('menu')) { setMenu(false); $('#menu').focus(); }
+});
+window.addEventListener('hashchange', render);
+window.addEventListener('beforeunload', () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} });
+
+/* ============================================================ BẮT ĐẦU */
+render();
+try { const o = JSON.parse(localStorage.getItem(TKEY) || 'null'); if (o) { tplKeep = true; loadTpl(unb64(o.b), o.name, o.over); } } catch (e) {}
+})();
+</script>
+</body>
+</html>

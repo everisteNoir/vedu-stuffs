@@ -1,0 +1,27 @@
+name: Dò văn bản pháp quy
+on:
+  schedule:
+    - cron: '0 1 * * 1' # 8 giờ sáng thứ Hai, giờ Việt Nam
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/check-docs.js --out bao-cao.md
+      - name: Mở hoặc cập nhật Issue khi có thay đổi
+        if: hashFiles('bao-cao.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          T='Văn bản pháp quy có thay đổi cần rà'
+          N=$(gh issue list --state open --limit 100 --json number,title --jq "[.[] | select(.title == \"$T\")][0].number // empty")
+          if [ -n "$N" ]; then gh issue edit "$N" --body-file bao-cao.md; else gh issue create --title "$T" --body-file bao-cao.md; fi

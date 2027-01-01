@@ -1,5 +1,5 @@
-<!-- Sinh tự động từ js/*.js của vedu-stuffs v1.0.0 · VB 2026-12-31. Đừng sửa tay. -->
-# Quy tắc soạn giáo án Toán
+<!-- Sinh tự động từ js/*.js của vedu-stuffs v1.0.1 · VB 2026-12-31. Đừng sửa tay. -->
+# Quy tắc soạn kế hoạch bài dạy Toán
 
 Quy định: có văn bản làm căn cứ. Kĩ thuật: bộ chuyển sang Word cần. Gợi ý: kinh nghiệm biên tập, có thể bỏ qua khi có lí do.
 
@@ -42,7 +42,7 @@ Vận dụng: Em hãy tìm ứng dụng của số nguyên tố trong gia đình
 Nên:
 
 ```markdown
-Vận dụng (giao về nhà): bài 6.19 SGK. *Hoặc bỏ hoạt động này nếu bài không có bài toán thực tế tự nhiên.*
+Vận dụng (giao về nhà): bài 6.19 trong sách giáo khoa. *Hoặc bỏ hoạt động này nếu bài không có bài toán thực tế tự nhiên.*
 ```
 
 ### KH-06 Không ghi lời thoại
@@ -52,16 +52,16 @@ Quy định (5512/BGDĐT-GDTrH). Kế hoạch bài dạy không cần nêu cụ 
 Không nên:
 
 ```markdown
-GV: "Chào cả lớp! Hôm nay chúng ta sẽ cùng nhau khám phá một điều thú vị nhé!"
+Giáo viên: "Chào cả lớp! Hôm nay chúng ta sẽ cùng nhau khám phá một điều thú vị nhé!"
 ```
 
 Nên:
 
 ```markdown
-HS làm cá nhân Ví dụ 1 trong 4 phút.
+Học sinh làm cá nhân Ví dụ 1 trong 4 phút.
 ```
 
-### KH-07 Giáo án điện tử là đủ
+### KH-07 Bản điện tử là đủ
 
 Quy định (15/2026/TT-BGDĐT). Kế hoạch bài dạy là hồ sơ của mọi giáo viên. Hồ sơ điện tử là chính; đã có bản điện tử hợp lệ thì không buộc có bản giấy (Điều 21).
 
@@ -85,6 +85,10 @@ Nên:
 Bài 1 tiết: 5 + 20 + 15 + 5 = 45 phút
 ```
 
+### KH-10 Gọi là kế hoạch bài dạy
+
+Gợi ý (liên quan: 5512/BGDĐT-GDTrH). Phụ lục IV dùng tên "kế hoạch bài dạy". Tiêu đề, nội dung và tên file đều dùng tên này, không dùng "giáo án".
+
 ## Lược phần thừa
 
 ### GN-01 Bỏ phẩm chất và năng lực chung
@@ -96,8 +100,8 @@ Không nên:
 ```markdown
 **3. Phẩm chất**
 
-- Chăm chỉ: HS tích cực làm bài tập.
-- Trách nhiệm: HS có ý thức khi hoạt động nhóm.
+- Chăm chỉ: học sinh tích cực làm bài tập.
+- Trách nhiệm: học sinh có ý thức khi hoạt động nhóm.
 ```
 
 Nên:
@@ -109,7 +113,7 @@ Nên:
 
 **2. Năng lực toán học**
 
-- Mô hình hoá: đưa bài toán xe qua hầm về bất phương trình bậc hai.
+- Mô hình hoá: đưa được bài toán xe qua hầm về bất phương trình bậc hai.
 ```
 
 ### GN-02 Bỏ sản phẩm hình thức
@@ -128,14 +132,14 @@ Nên:
 Sản phẩm: $BC^2=AB^2+AC^2=9+16=25$ nên $BC=5$ (cm).
 ```
 
-### GN-03 Sản phẩm không phải "Câu trả lời của HS"
+### GN-03 Sản phẩm không phải "Câu trả lời của học sinh"
 
-Gợi ý. Ghi thẳng lời giải, đáp số hoặc kiến thức chốt để người đọc giáo án kiểm tra được.
+Gợi ý. Ghi thẳng lời giải, đáp số hoặc kiến thức chốt để người đọc kiểm tra được.
 
 Không nên:
 
 ```markdown
-c) Sản phẩm: Câu trả lời của HS.
+c) Sản phẩm: Câu trả lời của học sinh.
 ```
 
 Nên:
@@ -151,16 +155,16 @@ Gợi ý. Chỉ dùng cho kiểu Gọn. Những câu đúng với mọi tiết c
 Không nên:
 
 ```markdown
-- HS tiếp nhận nhiệm vụ, chú ý lắng nghe.
-- GV quan sát, hỗ trợ khi cần thiết.
-- GV nhận xét, tuyên dương HS.
+- Học sinh tiếp nhận nhiệm vụ, chú ý lắng nghe.
+- Giáo viên quan sát, hỗ trợ khi cần thiết.
+- Giáo viên nhận xét, tuyên dương học sinh.
 ```
 
 Nên:
 
 ```markdown
 - Nhóm đôi lập bảng xét dấu trong 5 phút.
-- Hai HS lên bảng, mỗi em một câu.
+- Hai học sinh lên bảng, mỗi em một câu.
 - Chốt: dấu của $a$ quyết định dấu ở hai khoảng ngoài.
 ```
 
@@ -171,7 +175,7 @@ Gợi ý. Chỉ dùng cho kiểu Gọn. Bỏ trò chơi, câu chuyện, video kh
 Không nên:
 
 ```markdown
-GV tổ chức trò chơi "Ai nhanh hơn" để tạo hứng thú.
+Giáo viên tổ chức trò chơi "Ai nhanh hơn" để tạo hứng thú.
 ```
 
 Nên:
@@ -182,12 +186,12 @@ Hầm có mặt cắt parabol $h(x)=-\frac12x^2+5$. Ở những vị trí nào �
 
 ### GN-06 Không kê đồ dùng hiển nhiên
 
-Gợi ý. Chỉ dùng cho kiểu Gọn. SGK, bảng, phấn, thước, máy chiếu thì lớp nào cũng có. Chỉ ghi thứ phải chuẩn bị riêng: mô hình khối, phần mềm, phiếu học tập, dụng cụ đo.
+Gợi ý. Chỉ dùng cho kiểu Gọn. Sách giáo khoa, bảng, phấn, thước, máy chiếu thì lớp nào cũng có. Chỉ ghi thứ phải chuẩn bị riêng: mô hình khối, phần mềm, phiếu học tập, dụng cụ đo.
 
 Không nên:
 
 ```markdown
-GV: SGK, giáo án, phấn, thước, máy chiếu. HS: SGK, vở, bút.
+Giáo viên: sách giáo khoa, kế hoạch bài dạy, phấn, thước, máy chiếu. Học sinh: sách giáo khoa, vở, bút.
 ```
 
 Nên:
@@ -233,20 +237,24 @@ Nên:
 - Giải được bất phương trình bậc hai.
 ```
 
-### MT-02 Dùng động từ kiểm tra được
+### MT-02 Nói rõ học sinh làm được gì
 
-Gợi ý. "Hiểu", "nắm được", "biết" không đo được trong tiết học. Dùng: nhận biết được, tính được, vẽ được, giải được, giải thích được, vận dụng được.
+Gợi ý. Không dùng "nắm", "hiểu", "biết" làm mục tiêu: quá mơ hồ, cuối tiết không kiểm tra được. Viết theo dạng động từ + được + việc cụ thể: tính được, vẽ được, giải được, chứng minh được, giải thích được. "Nhận biết được" là động từ của chương trình, vẫn dùng khi nói rõ nhận biết cái gì. Yêu cầu cần đạt nào của chương trình ghi "hiểu được", "biết sử dụng" thì trang Yêu cầu cần đạt giữ nguyên văn, còn trong bài viết lại thành việc học sinh làm được, cùng mức độ.
 
 Không nên:
 
 ```markdown
 - Nắm được định lí Pythagore.
+- Hiểu khái niệm phương trình bậc nhất một ẩn.
+- Biết cách tính tích phân.
 ```
 
 Nên:
 
 ```markdown
-- Tính được một cạnh của tam giác vuông khi biết hai cạnh còn lại.
+- Tính được độ dài một cạnh của tam giác vuông từ độ dài hai cạnh kia.
+- Giải được phương trình bậc nhất một ẩn.
+- Tính được tích phân của hàm số đa thức.
 ```
 
 ### MT-03 Năng lực toán học gắn với việc cụ thể
@@ -262,7 +270,7 @@ Không nên:
 Nên:
 
 ```markdown
-- Mô hình hoá toán học: lập hệ phương trình từ bài toán mua vở và bút.
+- Mô hình hoá toán học: lập được hệ phương trình từ bài toán mua vở và bút.
 ```
 
 ### MT-04 Không cắt yêu cầu cần đạt
@@ -276,19 +284,19 @@ Gợi ý (liên quan: 02/2025/TT-BGDĐT; 3456/BGDĐT-GDPT). Có thao tác GeoGeb
 Nên:
 
 ```markdown
-- Năng lực số: dùng thanh trượt GeoGebra để quan sát dấu của $f(x)$ khi $a$ đổi dấu.
+- Năng lực số: dùng được thanh trượt GeoGebra để quan sát dấu của $f(x)$ khi $a$ đổi dấu.
 ```
 
 ## Hoạt động và sản phẩm
 
 ### HD-01 Nội dung ghi đủ đề bài
 
-Gợi ý. Mục b) ghi nguyên đề hoặc số bài cụ thể trong SGK. Người dạy thay phải dạy được ngay.
+Gợi ý. Mục b) ghi nguyên đề hoặc số bài cụ thể trong sách giáo khoa. Người dạy thay phải dạy được ngay.
 
 Không nên:
 
 ```markdown
-b) Nội dung: HS làm các bài tập trong SGK.
+b) Nội dung: Học sinh làm các bài tập trong sách giáo khoa.
 ```
 
 Nên:
@@ -327,13 +335,13 @@ Gợi ý. Cá nhân, nhóm đôi hay nhóm bốn; mấy phút; ai trình bày.
 Không nên:
 
 ```markdown
-GV cho HS thảo luận.
+Giáo viên cho học sinh thảo luận.
 ```
 
 Nên:
 
 ```markdown
-Nhóm đôi, 5 phút. Gọi hai HS lên bảng.
+Nhóm đôi, 5 phút. Gọi hai học sinh lên bảng.
 ```
 
 ### HD-05 Kiểm tra lại mọi đáp số
@@ -350,7 +358,7 @@ Quy định (89/2026/TT-BGDĐT). Từ 01/12/2026, lớp 9 và 12 kiểm tra cu�
 
 ### HD-08 Phiếu học tập để đủ chỗ làm bài
 
-Gợi ý. Mỗi câu có dòng kẻ hoặc bảng để điền. Đáp án nằm ở trang riêng, không in kèm cho HS.
+Gợi ý. Mỗi câu có dòng kẻ hoặc bảng để điền. Đáp án nằm ở trang riêng, không in kèm cho học sinh.
 
 ## Ký hiệu Toán
 
@@ -428,9 +436,9 @@ Nên:
 $V=128\ \text{cm}^3$
 ```
 
-### KY-06 Tổ hợp, chỉnh hợp, hoán vị theo SGK
+### KY-06 Tổ hợp, chỉnh hợp, hoán vị theo sách giáo khoa
 
-Gợi ý. SGK Việt Nam viết chỉ số dưới, số mũ trên.
+Gợi ý. Sách giáo khoa Việt Nam viết chỉ số dưới, số mũ trên.
 
 Không nên:
 
@@ -490,6 +498,22 @@ Nên:
 
 ```markdown
 định lí Pythagore, định lí Thalès, định lí Viète
+```
+
+### KY-10 Viết đủ chữ, không tự viết tắt
+
+Gợi ý (liên quan: 5512/BGDĐT-GDTrH; 32/2018/TT-BGDĐT). Chưa thấy văn bản nào cấm viết tắt trong kế hoạch bài dạy, nhưng khung của Bộ viết đủ "giáo viên", "học sinh", "sách giáo khoa", chương trình môn Toán viết đủ "phương trình", "giá trị lớn nhất". Không dùng: GV, HS, SGK, SBT, HĐ, PT, BPT, HPT, GTLN, GTNN, TXĐ, ĐKXĐ, BBT, VTPT, VTCP, đpcm, TH1. Vẫn dùng dạng ngắn: kí hiệu toán (sin, lim, log, max, min), đơn vị đo (cm, kg), THCS và THPT trong tên trường, STEM, tên phần mềm. Mẫu của trường ghi sẵn chữ tắt ở đề mục thì giữ nguyên.
+
+Không nên:
+
+```markdown
+HS tìm TXĐ, lập BBT rồi suy ra GTLN của hàm số.
+```
+
+Nên:
+
+```markdown
+Học sinh tìm tập xác định, lập bảng biến thiên rồi suy ra giá trị lớn nhất của hàm số.
 ```
 
 ## Trình bày
@@ -565,7 +589,7 @@ Nên:
 
 ### TB-07 Dòng kẻ và ngắt trang
 
-Kĩ thuật. `[kẻ: 4 dòng]` tạo dòng chấm để HS viết; `[ngắt trang]` sang trang mới.
+Kĩ thuật. `[kẻ: 4 dòng]` tạo dòng chấm để học sinh viết; `[ngắt trang]` sang trang mới.
 
 Nên:
 
@@ -599,9 +623,9 @@ Gợi ý. Không emoji, không khung màu, không đường kẻ ngang giữa c�
 
 ## Dùng AI
 
-### AI-01 Đưa trang SGK cho AI
+### AI-01 Đưa trang sách giáo khoa cho AI
 
-Gợi ý. Đính kèm ảnh hoặc PDF trang bài học. Không có SGK thì AI hay bịa số trang, số bài.
+Gợi ý. Đính kèm ảnh hoặc PDF trang bài học. Không có sách giáo khoa thì AI hay bịa số trang, số bài.
 
 ### AI-02 Chỗ không chắc phải đánh dấu
 

@@ -1,4 +1,4 @@
-<!-- Sinh tự động từ js/*.js của vedu-stuffs v1.0.0 · VB 2026-12-31. Đừng sửa tay. -->
+<!-- Sinh tự động từ js/*.js của vedu-stuffs v1.0.1 · VB 2026-12-31. Đừng sửa tay. -->
 Ví dụ kiểu Gọn, bảng hai cột.
 
 ````markdown
@@ -12,7 +12,7 @@ sotiet: 2
 bosach: Kết nối tri thức với cuộc sống
 kieu: gon
 trinhbay: bang
-vedu: v1.0.0 · VB 2026-12-31
+vedu: v1.0.1 · VB 2026-12-31
 ---
 # I. MỤC TIÊU
 ## 1. Kiến thức
@@ -20,12 +20,12 @@ vedu: v1.0.0 · VB 2026-12-31
 - Giải được bất phương trình bậc hai.
 - Vận dụng được bất phương trình bậc hai vào bài toán xe qua hầm có dạng parabol.
 ## 2. Năng lực toán học
-- Tư duy và lập luận toán học: từ vị trí của đồ thị so với trục hoành suy ra dấu của $f(x)$.
-- Mô hình hoá toán học: đưa điều kiện xe qua hầm về bất phương trình bậc hai.
+- Tư duy và lập luận toán học: suy ra được dấu của $f(x)$ từ vị trí của đồ thị so với trục hoành.
+- Mô hình hoá toán học: đưa được điều kiện xe qua hầm về bất phương trình bậc hai.
 # II. TIẾN TRÌNH DẠY HỌC
 ## Hoạt động 1: Mở đầu (8 phút)
 ### a) Mục tiêu
-Thấy được nhu cầu xét dấu một tam thức bậc hai.
+Viết được điều kiện "độ cao của hầm lớn hơn 3 m" thành một bất phương trình bậc hai.
 ### b) Nội dung
 Một hầm có mặt cắt dạng parabol. Tại vị trí cách tim đường $x$ (m), độ cao của hầm là $h(x)=-\frac{1}{2}x^2+5$ (m). Ở những vị trí nào độ cao của hầm lớn hơn 3 m?
 ### c) Sản phẩm
@@ -37,7 +37,7 @@ Cần tìm $x$ để $-\frac{1}{2}x^2+5>3$, tức là $-\frac{1}{2}x^2+2>0$.
 ### d) Tổ chức thực hiện
 Cá nhân, 4 phút: lập bất phương trình rồi đọc kết quả trên đồ thị.
 
-Chốt vấn đề: muốn giải bất phương trình bậc hai mà không cần vẽ hình thì phải biết quy luật về dấu của $ax^2+bx+c$.
+Chốt vấn đề: muốn giải bất phương trình bậc hai mà không cần vẽ hình thì cần quy luật về dấu của $ax^2+bx+c$.
 ## Hoạt động 2: Định lí về dấu của tam thức bậc hai (25 phút)
 ### a) Mục tiêu
 Giải thích được định lí về dấu từ đồ thị trong ba trường hợp của $\Delta$.
@@ -68,7 +68,7 @@ f(x): + | 0 | - | 0 | +
 ### d) Tổ chức thực hiện
 Nhóm đôi, 10 phút, mỗi nhóm làm cả ba câu.
 
-Ba HS lên bảng, mỗi em một câu; lớp đối chiếu vị trí đồ thị với bảng dấu.
+Ba học sinh lên bảng, mỗi em một câu; lớp đối chiếu vị trí đồ thị với bảng dấu.
 
 Đổi $a$ thành số âm: hỏi dấu thay đổi thế nào, từ đó phát biểu định lí theo "cùng dấu, trái dấu với $a$".
 ## Hoạt động 3: Bất phương trình bậc hai (12 phút)
@@ -93,7 +93,7 @@ Cá nhân, 5 phút.
 Lưu ý dấu $\ge$ nên lấy cả hai nghiệm. (Hết tiết 1)
 ## Hoạt động 4: Luyện tập (30 phút)
 ### a) Mục tiêu
-Xét dấu tam thức, giải bất phương trình bậc hai thành thạo; bước đầu xử lí bài có tham số.
+Xét được dấu của tam thức bậc hai; giải được bất phương trình bậc hai; tìm được $m$ để một tam thức luôn dương.
 ### b) Nội dung
 1) Xét dấu $f(x)=2x^2-5x+2$ và $g(x)=-x^2+6x-9$.
 2) Giải các bất phương trình $x^2-5x+6>0$ và $3x^2+x+5\le 0$.
@@ -106,12 +106,12 @@ $$m^2-(m+2)<0 \Leftrightarrow m^2-m-2<0 \Leftrightarrow -1<m<2.$$
 ### d) Tổ chức thực hiện
 Câu 1 và 2 làm cá nhân 15 phút; câu 3 nhóm đôi 7 phút.
 
-Bốn HS lên bảng câu 1, 2; một nhóm trình bày câu 3.
+Bốn học sinh lên bảng câu 1, 2; một nhóm trình bày câu 3.
 
 Chốt câu 3: tam thức luôn dương khi và chỉ khi $a>0$ và $\Delta<0$.
 ## Hoạt động 5: Vận dụng (15 phút)
 ### a) Mục tiêu
-Dùng bất phương trình bậc hai để trả lời một câu hỏi thực tế.
+Vận dụng được bất phương trình bậc hai để kiểm tra một xe có qua được hầm hay không.
 ### b) Nội dung
 Vẫn với hầm ở Hoạt động 1, một xe tải rộng $2{,}4$ m, cao 4 m đi đúng giữa đường. Xe có qua được hầm không?
 ### c) Sản phẩm

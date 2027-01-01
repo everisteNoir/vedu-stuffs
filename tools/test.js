@@ -104,6 +104,15 @@ const L1 = '---\nkieu: gon\nsotiet: 1\n---\n# I. MỤC TIÊU\n- a\n# II. TIẾN 
   t('Chữ đặc biệt trong LaTeX được thoát', /50\\%.*A\\_B.*C\\&D/.test(V.toTex(V.parse(L1 + '50% A_B C&D\n'), {})));
   t('Không có đề mục thì báo lỗi', lv('xin chào', 'err').length > 0); t('Rỗng không làm hỏng', lv('', 'err').length > 0);
   t('Báo tổng thời gian lệch', lv(D.tplMd('moi', { vd: 1 }).replace('(8 phút)', '(15 phút)'), 'warn').some(x => /97 phút/.test(x)));
+  const mt = s => lv(L1 + '# I. MỤC TIÊU\n## 1. Kiến thức\n- ' + s + '\n', 'warn').some(x => /^Mục tiêu còn từ mơ hồ/.test(x));
+  ['Nắm được định lí Pythagore.', 'HS nắm vững công thức', 'Hiểu khái niệm tích phân', 'Hiểu được ý nghĩa của đạo hàm', 'Biết cách tính tích phân', 'HS biết công thức nghiệm', 'Nhận biết được tập hợp và biết sử dụng các kí hiệu', 'Thấu hiểu bài toán'].forEach(s => t('Mục tiêu mơ hồ phải báo: ' + s, mt(s)));
+  ['Tính được tích phân của hàm số đa thức.', 'Nhận biết được đường tiệm cận của đồ thị.', 'Tính được một cạnh khi biết hai cạnh còn lại.', 'Tìm được hai số biết tổng và tích của chúng.', 'Thiết lập được phương trình mặt phẳng qua một điểm và biết vectơ pháp tuyến', 'Tìm hiểu đặc điểm của đồ thị', 'Xét được dấu hiệu chia hết', 'Lập được hiệu của hai tập hợp'].forEach(s => t('Mục tiêu rõ thì không báo: ' + s, !mt(s)));
+  const vt = s => (lv(L1 + '# I. MỤC TIÊU\n- ' + s + '\n', 'warn').find(x => /^Còn chữ viết tắt/.test(x)) || '').replace(/^Còn chữ viết tắt: (.*?)\. Nên.*$/, '$1');
+  [['GV chốt, HS ghi vở.', 'GV, HS'], ['HĐ1: làm bài 3 SGK', 'HĐ, SGK'], ['Tìm TXĐ, lập BBT, suy ra GTLN và GTNN.', 'TXĐ, BBT, GTLN, GTNN'], ['Giải PT $x=1$', 'PT'], ['Giải được BPT bậc hai', 'BPT'], ['TH1: $m>0$', 'TH'], ['VD: $x=1$', 'VD'], ['Suy ra đpcm.', 'đpcm']].forEach(([s, w]) => eq('Viết tắt phải báo: ' + s, vt(s), w));
+  ['Trường THPT Lê Lợi, trường THCS Kim Đồng', 'Đoạn $HS$ vuông góc với $SBT$, $PT$ là tiếp tuyến', 'Tính $\\max f(x)$, $\\lim u_n$, 5 cm, giáo dục STEM', 'Hình chóp S.ABC, tam giác ABC', 'Dùng GeoGebra, file PDF'].forEach(s => eq('Được dùng, không báo: ' + s, vt(s), ''));
+  t('Có mẫu của trường thì không soi đề mục', !V.check(V.parse(L1 + '# I. MỤC TIÊU\n- Tính được $x$.\n## Hoạt động của GV\nGiao bài.\n'), { anchors: [] }).some(x => /viết tắt/.test(x.msg)));
+  t('Chỉ soi mục tiêu, không soi đề bài', !lv(L1 + '# I. MỤC TIÊU\n- Tính được $x$.\n# II. TIẾN TRÌNH DẠY HỌC\n## Hoạt động 1: Mở đầu (45 phút)\n### b) Nội dung\nEm hiểu gì về đồ thị này?\n', 'warn').some(x => /mơ hồ/.test(x)));
+  t('Có bản tiếng Anh của cảnh báo mục tiêu', /^Vague words/.test(D.msgEn(lv(L1 + '# I. MỤC TIÊU\n- Nắm được định lí.\n', 'warn').find(x => /mơ hồ/.test(x)))));
   t('HTML được thoát', !/<img/.test(V.toHtml(V.parse(L1 + '<img src=x onerror=alert(1)>\n'), {})));
 }
 
@@ -158,6 +167,15 @@ const HW = new Set(D.HOWTO.map(h => h.id)); D.HOWTO.forEach(h => ['vi', 'en'].fo
 const pages = K.aiPages(), sk = K.skillFiles(); for (const o of [pages, sk]) for (const f in o) t('Sinh ' + f, typeof o[f] === 'string' && o[f].length > 40 && !/undefined|\[object Object\]/.test(o[f].replace(/=== undefined|undefined'|'undefined|!== undefined|: undefined|typeof undefined/g, '') && !/\.cjs$/.test(f) ? o[f] : ''));
 t('SKILL.md có tên và mô tả', /^---\nname: vedu\ndescription: .{40,1024}\n/.test(sk['SKILL.md'])); for (const m of sk['SKILL.md'].matchAll(/`((?:references|scripts)\/[\w.-]+)`/g)) t('SKILL.md trỏ tới ' + m[1], sk[m[1]]);
 t('Không file nào có gạch dài hoặc hidelinks', !Object.values(pages).concat(D.RULES.map(r => r.vi)).some(x => /—/.test(x)));
+{
+  /* Dùng tên "kế hoạch bài dạy"; từ cũ chỉ còn trong ngoặc kép (quy tắc KH-10) và phần mô tả để AI nhận ra skill */
+  const old = s => /giáo án/i.test(s.replace(/"giáo án"/gi, '').replace(/^description:.*$/m, ''));
+  for (const o of [pages, sk]) for (const f in o) t(f + ' không dùng từ cũ', !old(o[f])); for (const k in D.UI) t('Chuỗi ' + k + ' không dùng từ cũ', !D.UI[k].some(old));
+  /* Viết đủ chữ: GV, HS, SGK chỉ còn trong quy tắc KY-10 và các dòng nhắc về chính nó */
+  const short = s => s.split('\n').some(l => /(?<![\p{L}\p{N}-])(GV|HS|SGK)(?![\p{L}\p{N}-])/u.test(l) && !/TXĐ|GTLN/.test(l));
+  for (const o of [pages, sk]) for (const f in o) if (!/\.cjs$/.test(f)) t(f + ' không viết tắt GV, HS, SGK', !short(o[f])); for (const k in D.UI) t('Chuỗi ' + k + ' không viết tắt', !short(D.UI[k][0])); D.HOWTO.forEach(h => t(`Hướng dẫn ${h.id} không viết tắt`, !short(h.vi.join('\n'))));
+  D.HOWTO.forEach(h => t(`Hướng dẫn ${h.id} không dùng từ cũ`, !old(h.vi.join(' ') + h.en.join(' ')))); t('index.html không dùng từ cũ', !old(html));
+}
 try { execFileSync(process.execPath, [path.join(__dirname, 'build-ai.js'), '--check'], { encoding: 'utf8' }); ok++; } catch (e) { t('File sinh sẵn đã cập nhật', false, '\n' + (e.stdout || e.message).trim()); }
 
 Promise.all(jobs).then(() => { bad.forEach(b => console.log('HỎNG  ' + b)); console.log(`${ok} đạt, ${bad.length} hỏng.`); process.exitCode = bad.length ? 1 : 0; });

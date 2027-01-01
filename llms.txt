@@ -1,8 +1,8 @@
 # vedu-stuffs
 
-> Quy tắc, mẫu và yêu cầu cần đạt để AI soạn giáo án Toán lớp 6-12 (Việt Nam). AI: mở MỘT file soạn bài khớp với loại bài và kiểu (mặc định Gọn, trả về Markdown), thêm file yêu cầu cần đạt của lớp đó, rồi trả về bài hoàn chỉnh.
+> Quy tắc, mẫu và yêu cầu cần đạt để AI soạn kế hoạch bài dạy Toán lớp 6-12 (Việt Nam). AI: mở MỘT file soạn bài khớp với loại bài và kiểu (mặc định Gọn, trả về Markdown), thêm file yêu cầu cần đạt của lớp đó, rồi trả về bài hoàn chỉnh.
 
-Phiên bản: v1.0.0 · VB 2026-12-31
+Phiên bản: v1.0.1 · VB 2026-12-31
 
 ## Files
 - [KHBD bài mới · Gọn · trả về Markdown](https://vedu-stuffs.pages.dev/ai/moi-gon.md)
@@ -27,5 +27,5 @@ Phiên bản: v1.0.0 · VB 2026-12-31
 - [Yêu cầu cần đạt Toán 11](https://vedu-stuffs.pages.dev/ai/yccd-11.md)
 - [Yêu cầu cần đạt Toán 12](https://vedu-stuffs.pages.dev/ai/yccd-12.md)
 - [Toàn bộ quy tắc, có ví dụ](https://vedu-stuffs.pages.dev/ai/quy-tac.md)
-- [Rà soát giáo án](https://vedu-stuffs.pages.dev/ai/ra-soat.md)
+- [Rà soát kế hoạch bài dạy](https://vedu-stuffs.pages.dev/ai/ra-soat.md)
 - [Văn bản làm căn cứ, có link nguồn](https://vedu-stuffs.pages.dev/ai/van-ban.md)

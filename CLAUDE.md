@@ -1,12 +1,15 @@
 # vedu-stuffs
 
-Trang tĩnh giúp AI của giáo viên soạn giáo án Toán 6-12: đầu ra chính là Word, phụ là LaTeX. Cùng tinh thần với repo LaTeX-n-stuffs. Người dùng chính là chủ repo (giáo viên Toán), sau đó mới tới giáo viên Toán khác. Trả lời chủ repo bằng tiếng Việt.
+Trang tĩnh giúp AI của giáo viên soạn kế hoạch bài dạy Toán 6-12: đầu ra chính là Word, phụ là LaTeX. Cùng tinh thần với repo LaTeX-n-stuffs. Người dùng chính là chủ repo (giáo viên Toán), sau đó mới tới giáo viên Toán khác. Trả lời chủ repo bằng tiếng Việt.
 
 ## Ranh giới, không đổi nếu chủ repo chưa bảo
 - Web KHÔNG làm AI: không gọi API, không sinh nội dung, không tài khoản, không backend. Chuyển đổi chạy trên máy người dùng, không gửi gì đi.
-- "Phần thừa" là phần của khung giáo án chung mà AI phải tự lược (phẩm chất, năng lực chung, sản phẩm hình thức, câu mẫu ở 4 bước, trò chơi và thiết bị cho có). Không phải câu hỏi gợi mở hay lỗi sai thường gặp. Gọn là mặc định, Đủ khung là công tắc.
+- "Phần thừa" là phần của khung kế hoạch bài dạy chung mà AI phải tự lược (phẩm chất, năng lực chung, sản phẩm hình thức, câu mẫu ở 4 bước, trò chơi và thiết bị cho có). Không phải câu hỏi gợi mở hay lỗi sai thường gặp. Gọn là mặc định, Đủ khung là công tắc.
 - Hình thức: yêu cầu của giáo viên → mẫu của trường → khung vedu. Nội dung: yêu cầu của giáo viên → YCCĐ, quy định → SGK → gợi ý. Mâu thuẫn thì nêu ra.
 - Điều gọi là quy định phải có văn bản và link nguồn. Chưa đối chiếu bản gốc thì `xm: 1` (hiện "Đang xác minh"). Không viết số hiệu, ngày, link từ trí nhớ: mở trang và kiểm tra nội dung, vì link hỏng của cổng nhà nước vẫn trả mã 200.
+- Chữ hiện ra cho người dùng và cho AI dùng "kế hoạch bài dạy" (KHBD), không dùng "giáo án". Chủ repo quen miệng nói "giáo án" thì vẫn hiểu là KHBD. Chỉ giữ từ cũ ở chỗ nhận diện: mô tả skill, ô tìm kiếm, tiêu đề trong mẫu của trường.
+- Mục tiêu viết "động từ + được + việc cụ thể" (tính được tích phân). Không dùng "nắm", "hiểu", "biết" làm động từ mục tiêu, kể cả trong ví dụ của trang. Yêu cầu cần đạt ở `js/yccd.js` vẫn trích nguyên văn.
+- Trong bài, mẫu, ví dụ và prompt viết đủ "giáo viên", "học sinh", "sách giáo khoa" và thuật ngữ Toán, không viết tắt (KY-10). Dạng ngắn được dùng: kí hiệu toán, đơn vị, THCS, THPT trong tên trường, STEM.
 - Giao diện song ngữ VI (mặc định)/EN; nội dung chuyên môn chỉ tiếng Việt, thuật ngữ Anh dùng tự nhiên.
 
 ## Cách làm việc

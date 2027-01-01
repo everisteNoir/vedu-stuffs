@@ -1,4 +1,4 @@
-<!-- Sinh tự động từ js/*.js của vedu-stuffs v1.0.0 · VB 2026-12-31. Đừng sửa tay. -->
+<!-- Sinh tự động từ js/*.js của vedu-stuffs v1.0.1 · VB 2026-12-31. Đừng sửa tay. -->
 # Yêu cầu cần đạt môn Toán lớp 10
 
 Trích nguyên văn Chương trình môn Toán, Thông tư 32/2018/TT-BGDĐT. Mã dạng lớp.nội dung.câu.

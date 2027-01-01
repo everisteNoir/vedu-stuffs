@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Sinh tự động từ js/core.js của vedu-stuffs. Đừng sửa tay. Cần Node 18 trở lên, không cần cài gì thêm. */
 'use strict';
-const VER = "v1.0.0 · VB 2026-12-31";
+const VER = "v1.0.1 · VB 2026-12-31";
 const V = (function () {
 'use strict';
 
@@ -651,7 +651,7 @@ function walkSec(sec, fn, path) { path = path || []; for (const k of sec.kids) {
 function secText(sec) { let s = ''; const blk = b => (b.inl ? plain(b.inl) : b.k === 'table' ? b.rows.map(r => r.map(plain).join(' | ')).join('\n') : b.k === 'math' ? b.tex : b.k) + '\n'; sec.blocks.forEach(b => { s += blk(b); }); walkSec(sec, k => { s += plain(k.inl) + '\n'; k.blocks.forEach(b => { s += blk(b); }); }); return s; }
 
 /* ============================================================ 4. DÒNG CHẢY: mô hình -> danh sách khối theo kiểu trình bày */
-const COLS_DEFAULT = ['Hoạt động của GV và HS', 'Sản phẩm dự kiến'];
+const COLS_DEFAULT = ['Hoạt động của giáo viên và học sinh', 'Sản phẩm dự kiến'];
 function activityCols(node) {
   const x = node.kids.filter(k => /^x_/.test(k.key));
   if (x.length) { const c = node.kids.filter(k => k.key === 'c' || (k.key === 'b' && !node.kids.some(q => q.key === 'c'))); return x.concat(c).sort((p, q) => node.kids.indexOf(p) - node.kids.indexOf(q)).map(k => ({ head: k.inl, sec: k })); }
@@ -1006,10 +1006,25 @@ function toHtml(model, opts) {
 /* ============================================================ 8. RÀ SOÁT */
 /* Câu mẫu không mang nội dung: bản Gọn phải lược, bản Đủ khung chỉ nhắc nhẹ */
 const FILLER = [
-  [/hs (chu y )?lang nghe|hoc sinh (chu y )?lang nghe/, 'HS lắng nghe'], [/(gv|giao vien) quan sat,? (va )?(ho tro|giup do|theo doi)/, 'GV quan sát, hỗ trợ'], [/tuyen duong/, 'tuyên dương'],
-  [/^[-–+ ]*(hs|hoc sinh)( tiep nhan| nhan) nhiem vu\.?$/m, 'HS tiếp nhận nhiệm vụ'], [/tao (tam the|hung thu|khong khi)/, 'tạo tâm thế / hứng thú'], [/cau tra loi cua (hs|hoc sinh)\.?\s*$/m, 'Sản phẩm: "Câu trả lời của HS"'],
+  [/hs (chu y )?lang nghe|hoc sinh (chu y )?lang nghe/, 'học sinh lắng nghe'], [/(gv|giao vien) quan sat,? (va )?(ho tro|giup do|theo doi)/, 'giáo viên quan sát, hỗ trợ'], [/tuyen duong/, 'tuyên dương'],
+  [/^[-–+ ]*(hs|hoc sinh)( tiep nhan| nhan) nhiem vu\.?$/m, 'học sinh tiếp nhận nhiệm vụ'], [/tao (tam the|hung thu|khong khi)/, 'tạo tâm thế / hứng thú'], [/cau tra loi cua (hs|hoc sinh)\.?\s*$/m, 'Sản phẩm: "Câu trả lời của học sinh"'],
   [/poster|infographic|dong vai|so do tu duy|san khau hoa|tieu pham/, 'sản phẩm hình thức (poster, đóng vai, sơ đồ tư duy...)'], [/cham chi|trung thuc|trach nhiem/, 'phẩm chất chung chung'], [/tu chu va tu hoc|giao tiep va hop tac/, 'năng lực chung']
 ];
+/* Từ mơ hồ trong mục tiêu. Bỏ qua "nhận biết", "tìm hiểu", và "biết" nêu điều kiện ("tính được diện tích khi biết hai cạnh"). */
+const VAGUE = /(?<!\p{L})(nắm|(?<!(?:tìm|thông) )hiểu|(?<!(?:nhận|đã|khi|cho) )biết(?= (?:cách|sử dụng|dùng|vận dụng|áp dụng|được|rõ)(?!\p{L}))|(?<=^(?:[-–+•*] *)?(?:(?:hs|học sinh) )?)biết)(?!\p{L})/giu;
+const GOALS = new Set(['muctieu', 'kienthuc', 'nangluc', 'nltoan', 'nlchung', 'a']);
+function vague(root) {
+  const words = new Set(), lines = [];
+  walkSec(root, k => { if (GOALS.has(k.key)) secText({ blocks: k.blocks, kids: [] }).normalize('NFC').split('\n').forEach(s => { s = s.trim(); const w = s.match(VAGUE); if (w) { w.forEach(x => words.add(x.toLowerCase())); lines.push(s.length > 70 ? s.slice(0, 67) + '...' : s.replace(/[.;]$/, '')); } }); });
+  return lines.length ? `Mục tiêu còn từ mơ hồ (${[...words].join(', ')}): ${lines.slice(0, 3).map(s => '"' + s + '"').join('; ')}${lines.length > 3 ? ` và ${lines.length - 3} câu khác` : ''}. Nêu rõ học sinh làm được gì, ví dụ "Tính được tích phân".` : '';
+}
+/* Chữ viết tắt trong bài, không soi bên trong công thức. Có mẫu của trường thì bỏ qua đề mục vì đề mục lấy từ mẫu. */
+const ABBR = /(?<![\p{L}\p{N}.])(GV|HS|SGK|SGV|SBT|HĐ|PHT|BPT|HPT|GTLN|GTNN|TXĐ|ĐKXĐ|BBT|VTPT|VTCP|đpcm|CMR|TH(?=\d)|PT(?= (?:bậc|đường|mặt|lượng|mũ|lôgarit|tiếp|hoành|trên|sau|đã))|(?<=[Gg]iải )PT|VD(?= ?\d*:))(?!\p{L})/gu;
+function abbrs(root, tpl) {
+  const found = new Set(), look = s => (s.normalize('NFC').replace(/\$[^$]*\$/g, ' ').match(ABBR) || []).forEach(x => found.add(x));
+  look(secText({ blocks: root.blocks, kids: [] })); walkSec(root, k => { if (!tpl) look(plain(k.inl)); look(secText({ blocks: k.blocks, kids: [] })); });
+  return found.size ? `Còn chữ viết tắt: ${[...found].join(', ')}. Nên viết đủ, ví dụ "học sinh" thay cho "HS".` : '';
+}
 function check(model, tpl) {
   const out = [], add = (lv, msg) => out.push({ lv, msg }), m = model.meta, have = {}, hds = [];
   model.warnings.forEach(w => add('warn', w));
@@ -1027,6 +1042,8 @@ function check(model, tpl) {
     });
   }
   walkSec(model.root, k => { if (!k.kids.length && !k.blocks.length) add('warn', 'Mục trống: ' + plain(k.inl) + '.'); });
+  if (m.loai === 'khbd') { const s = vague(model.root); if (s) add('warn', s); }
+  { const s = abbrs(model.root, tpl); if (s) add('warn', s); }
   if (m.loai === 'khbd' && m.kieu === 'gon') {
     const f = fold(secText(model.root).replace(/\n/g, ' ¶ ')).replace(/ ?¶ ?/g, '\n'), hit = FILLER.filter(([re]) => re.test(f)).map(x => x[1]);
     if (hit.length) add('info', 'Bản Gọn vẫn còn phần thừa: ' + hit.join('; ') + '.');
@@ -1079,7 +1096,7 @@ const COLKEYS = new Set(['x_gv', 'x_hs', 'x_gvhs', 'a', 'b', 'c', 'd', 'kienthuc
 const TOPKEYS = new Set(['muctieu', 'thietbi', 'tientrinh', 'nha', 'dieuchinh', 'phuluc', 'dapan', 'phieu']);
 const KEYNAME = {
   muctieu: 'Mục tiêu', kienthuc: 'Kiến thức', nangluc: 'Năng lực', nlchung: 'Năng lực chung', nltoan: 'Năng lực toán học', phamchat: 'Phẩm chất', thietbi: 'Thiết bị, học liệu', tientrinh: 'Tiến trình dạy học', hd: 'Tên hoạt động',
-  a: 'HĐ: Mục tiêu', b: 'HĐ: Nội dung', c: 'HĐ: Sản phẩm / nội dung ghi bảng', d: 'HĐ: Tổ chức thực hiện', x_gvhs: 'HĐ của GV và HS', x_gv: 'HĐ của GV', x_hs: 'HĐ của HS',
+  a: 'Hoạt động: Mục tiêu', b: 'Hoạt động: Nội dung', c: 'Hoạt động: Sản phẩm / nội dung ghi bảng', d: 'Hoạt động: Tổ chức thực hiện', x_gvhs: 'Hoạt động của giáo viên và học sinh', x_gv: 'Hoạt động của giáo viên', x_hs: 'Hoạt động của học sinh',
   s1: 'Bước 1: Chuyển giao', s2: 'Bước 2: Thực hiện', s3: 'Bước 3: Báo cáo', s4: 'Bước 4: Kết luận', nha: 'Hướng dẫn về nhà', dieuchinh: 'Điều chỉnh, rút kinh nghiệm', phuluc: 'Phụ lục', dapan: 'Đáp án', phieu: 'Phiếu học tập'
 };
 const customKey = t => 't:' + stripNum(fold(t)).replace(/[:.…\s]+$/, '');

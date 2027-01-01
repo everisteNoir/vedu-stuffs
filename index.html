@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>vedu-stuffs: giáo án Toán cho AI của bạn</title>
-<meta name="description" content="Quy tắc, mẫu, yêu cầu cần đạt Toán 6-12 và prompt để AI của bạn soạn giáo án, rồi đổi sang Word và LaTeX ngay trên máy.">
+<title>vedu-stuffs: soạn kế hoạch bài dạy Toán với AI của bạn</title>
+<meta name="description" content="Quy tắc, mẫu, yêu cầu cần đạt Toán 6-12 và prompt để AI của bạn soạn kế hoạch bài dạy, rồi đổi sang Word và LaTeX ngay trên máy.">
 <meta name="color-scheme" content="light dark">
 <link rel="alternate" type="text/plain" href="llms.txt" title="Quy tắc và mẫu dạng chữ cho AI">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%238C2F39'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-style='italic' fill='%23FBF8F3' text-anchor='middle'%3Ev%3C/text%3E%3C/svg%3E">
@@ -245,7 +245,7 @@ const route = () => decodeURIComponent(location.hash.replace(/^#\/?/, '')).split
 function shell(cur) {
   document.documentElement.lang = S.lang;
   $('#skip').textContent = t('skip'); $('#q').placeholder = t('search'); $('#q').setAttribute('aria-label', t('search'));
-  $('#lang').textContent = S.lang === 'en' ? 'VI' : 'EN'; $('#lang').title = t('lang'); $('#lang').setAttribute('aria-label', t('lang')); $('#theme').title = t('theme'); $('#theme').setAttribute('aria-label', t('theme')); $('#menu').setAttribute('aria-label', t('menu')); $('#rail').setAttribute('aria-label', t('menu'));
+  $('#lang').textContent = S.lang === 'en' ? 'EN' : 'VI'; $('#lang').title = t('lang'); $('#lang').setAttribute('aria-label', t('lang')); $('#theme').title = t('theme'); $('#theme').setAttribute('aria-label', t('theme')); $('#menu').setAttribute('aria-label', t('menu')); $('#rail').setAttribute('aria-label', t('menu'));
   $('#rail').innerHTML = NAV.map(([g, l]) => `<div><div class="gh">${esc(t(g))}</div>${l.map(([r, n, ic]) => `<a class="nv" href="#/${r}"${r === cur ? ' aria-current="page"' : ''}><i class="ti ti-${ic}" aria-hidden="true"></i>${esc(t(n))}</a>`).join('')}</div>`).join('') + `<div id="ver"><a href="#/nhat-ky">${esc(D.verText)}</a></div>`;
 }
 const setMenu = on => { document.body.classList.toggle('menu', on); $('#scrim').hidden = !on; $('#menu').setAttribute('aria-expanded', on); if (on) { const a = $('#rail a'); a && a.focus(); } };
@@ -366,7 +366,7 @@ function refreshExport() {
   box.innerHTML = (cdnFail ? `<p class="note" style="margin-bottom:10px">${esc(t('cdn'))}</p>` : '') + (TPLF ? `<p class="hint" style="margin:0 0 10px">${esc(t('x_prevtpl'))}</p>` : '') + (MODEL ? `<div class="paper" lang="vi">${V.toHtml(MODEL, tbOpt())}</div>` : ''); mathify(box);
 }
 AFTER.xuat = refreshExport;
-const fname = (m, ext) => (m.meta.loai === 'phieu' ? 'phieu-hoc-tap' : 'giao-an') + (m.meta.lop ? '-' + slug(m.meta.lop) : '') + (m.meta.bai ? '-' + slug(m.meta.bai) : '') + '.' + ext;
+const fname = (m, ext) => (m.meta.loai === 'phieu' ? 'phieu-hoc-tap' : 'ke-hoach-bai-day') + (m.meta.lop ? '-' + slug(m.meta.lop) : '') + (m.meta.bai ? '-' + slug(m.meta.bai) : '') + '.' + ext;
 function exportFile(kind) {
   if (!MODEL) return;
   try { download(fname(MODEL, kind), kind === 'tex' ? V.toTex(MODEL, tbOpt()) : TPLF ? V.fillTemplate(TPLF, MODEL, { ver: D.verText }).bytes : V.toDocx(MODEL, tbOpt())); } catch (e) { toast(t('x_fail') + ': ' + msg(e.message)); }
@@ -455,7 +455,7 @@ function index() {
   return l;
 }
 function search() {
-  const q = V.fold(qi.value), ws = q.split(' ').filter(Boolean); if (!q) return closeS();
+  const q = V.fold(qi.value).replace(/\b(giao an|khbd)\b/g, 'ke hoach bai day'), ws = q.split(' ').filter(Boolean); if (!q) return closeS();
   IDX = IDX || index();
   hits = IDX.map(x => { let s = x.w; for (const w of ws) { if (x.a.includes(w)) s += 5; else if (x.b.includes(w)) s += 1; else return null; } if (x.a.startsWith(q)) s += 6; else if (x.a.includes(q)) s += 4; else if (x.b.includes(q)) s += 2; return { x, s }; }).filter(Boolean).sort((a, b) => b.s - a.s).slice(0, 30).map(o => o.x); hi = 0;
   sp.innerHTML = hits.length ? hits.map((x, i) => `<a role="option" id="h-${i}" aria-selected="${!i}" tabindex="-1" href="${x.href}"><span class="k">${esc(x.k)}</span><span>${esc(x.title)}${x.sub ? `<small>${esc(x.sub)}</small>` : ''}</span></a>`).join('') : `<div class="no">${esc(t('noresult'))}</div>`;

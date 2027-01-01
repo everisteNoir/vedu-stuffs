@@ -1,12 +1,13 @@
-<!-- Sinh tự động từ js/*.js của vedu-stuffs v1.0.0 · VB 2026-12-31. Đừng sửa tay. -->
-# Rà soát giáo án
+<!-- Sinh tự động từ js/*.js của vedu-stuffs v1.0.1 · VB 2026-12-31. Đừng sửa tay. -->
+# Rà soát kế hoạch bài dạy
 
 ## Lỗi thường gặp
 
 - Đáp số sai hoặc thiếu điều kiện. Cách sửa: Giải lại từng bài; thay nghiệm vào đề. (HD-05)
-- Bịa số bài, số trang SGK. Cách sửa: Mở SGK đối chiếu; không có SGK thì xoá số trang. (AI-01)
-- Sản phẩm ghi "Câu trả lời của HS". Cách sửa: Thay bằng lời giải, đáp số. (GN-03)
+- Bịa số bài, số trang sách giáo khoa. Cách sửa: Mở sách giáo khoa đối chiếu; không có sách giáo khoa thì xoá số trang. (AI-01)
+- Sản phẩm ghi "Câu trả lời của học sinh". Cách sửa: Thay bằng lời giải, đáp số. (GN-03)
 - Mục tiêu vượt hoặc hạ mức yêu cầu cần đạt. Cách sửa: So với trang Yêu cầu cần đạt. (MT-01)
+- Mục tiêu ghi "nắm", "hiểu", "biết". Cách sửa: Đổi thành việc học sinh làm được: tính được, vẽ được, giải được... (MT-02)
 - Tổng thời gian không bằng số tiết. Cách sửa: Cộng lại số phút ở tên các hoạt động. (KH-09)
 - Đề ở b) và lời giải ở c) lệch số câu. Cách sửa: Đếm lại; đánh số giống nhau. (HD-02)
 - Dùng ⇔ sau khi bình phương hai vế. Cách sửa: Đổi sang ⇒ và thử lại, hoặc đặt điều kiện. (KY-08)
@@ -21,7 +22,8 @@
 - [ ] Đã tự giải lại mọi bài tập, ví dụ
 - [ ] Đề và lời giải khớp số câu
 - [ ] Bảng xét dấu, bảng biến thiên đúng dấu và đúng giá trị
-- [ ] Đúng kí hiệu, tên gọi theo SGK đang dùng
+- [ ] Đúng kí hiệu, tên gọi theo sách giáo khoa đang dùng
+- [ ] Mục tiêu nói rõ học sinh làm được gì, không còn "nắm", "hiểu", "biết"
 
 ## Khung
 
@@ -29,6 +31,7 @@
 - [ ] Tổng thời gian bằng 45 phút nhân số tiết
 - [ ] Đã chọn đúng kiểu Gọn hoặc Đủ khung theo yêu cầu của tổ
 - [ ] Không còn câu mẫu, sản phẩm hình thức
+- [ ] Không còn chữ viết tắt như GV, HS, SGK, BPT, GTLN
 
 ## File
 

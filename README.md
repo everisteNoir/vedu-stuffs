@@ -1,6 +1,6 @@
 # vedu-stuffs
 
-Giúp AI bạn đang dùng (ChatGPT, Gemini, Claude...) soạn giáo án Toán lớp 6-12 đúng khung, gọn, và ra **file Word sửa được**. LaTeX là đầu ra phụ.
+Giúp AI bạn đang dùng (ChatGPT, Gemini, Claude...) soạn kế hoạch bài dạy Toán lớp 6-12 đúng khung, gọn, và ra **file Word sửa được**. LaTeX là đầu ra phụ.
 
 Trang này không có AI bên trong: không gọi API, không tài khoản, không máy chủ. Nó đưa cho AI của bạn quy tắc, mẫu, yêu cầu cần đạt và prompt; phần đổi Markdown sang Word, LaTeX chạy ngay trên máy bạn.
 
@@ -11,11 +11,11 @@ Trang này không có AI bên trong: không gọi API, không tài khoản, khô
 Mở `index.html` bằng trình duyệt là chạy, không cần cài gì. Cần mạng để tải font chữ, biểu tượng và phần hiển thị công thức; không có mạng thì vẫn xuất Word được.
 
 1. **AI prompt**: chọn lớp, bài, số tiết, yêu cầu cần đạt rồi bấm Copy prompt.
-2. Dán vào AI của bạn, đính kèm ảnh hoặc PDF các trang SGK của bài.
+2. Dán vào AI của bạn, đính kèm ảnh hoặc PDF các trang sách giáo khoa của bài.
 3. **Xuất file**: dán Markdown AI trả về, xem cảnh báo, tải `.docx`. Công thức là Equation của Word, bấm vào sửa được.
 4. **Rà soát** trước khi nộp.
 
-Có mẫu giáo án của trường thì tải file `.docx` đó lên ở bước 1 hoặc 3: đề mục, bảng, font, lề của trường được giữ nguyên và được ưu tiên trước khung của trang.
+Có mẫu kế hoạch bài dạy của trường thì tải file `.docx` đó lên ở bước 1 hoặc 3: đề mục, bảng, font, lề của trường được giữ nguyên và được ưu tiên trước khung của trang.
 
 ### Ba cách lấy file
 
@@ -50,9 +50,9 @@ Gõ `/vedu`: AI hiện danh sách lệnh và phiên bản là đã cài xong. T�
 
 | Gõ | Nhận được |
 |---|---|
-| `/vedu 10 dấu của tam thức bậc hai 2 tiết` | Giáo án bài mới |
-| `/vedu 9 luyện tập hệ phương trình 1 tiết` | Giáo án luyện tập |
-| `/vedu 12 ôn tập khảo sát hàm số 2 tiết` | Giáo án ôn tập |
+| `/vedu 10 dấu của tam thức bậc hai 2 tiết` | Kế hoạch bài dạy bài mới |
+| `/vedu 9 luyện tập hệ phương trình 1 tiết` | Kế hoạch bài dạy tiết luyện tập |
+| `/vedu 12 ôn tập khảo sát hàm số 2 tiết` | Kế hoạch bài dạy tiết ôn tập |
 | `/vedu phieu 8 định lí Pythagore` | Phiếu học tập, đáp án ở trang riêng |
 | `/vedu sua hoạt động 3: thay câu 2 bằng bài có tham số` | Sửa đúng chỗ đó, giữ phần còn lại |
 | `/vedu ra-soat` + bài đính kèm | Danh sách lỗi kèm mã quy tắc, không tự sửa |
@@ -69,7 +69,7 @@ Thiếu số tiết thì AI lấy 1 tiết; thiếu bộ sách thì lấy Kết 
 
 ### 3. Một bài từ đầu đến cuối
 
-1. Kéo ảnh hoặc PDF các trang SGK của bài vào khung chat. Không có SGK thì AI tự ra đề và không ghi số trang, số bài.
+1. Kéo ảnh hoặc PDF các trang sách giáo khoa của bài vào khung chat. Không có sách giáo khoa thì AI tự ra đề và không ghi số trang, số bài.
 2. Có mẫu của trường thì kéo thêm file `.docx` đó và nói rõ đó là mẫu.
 3. Gõ lệnh. AI viết bài rồi chạy bộ chuyển; bộ chuyển in các dòng `CẦN XEM` (thời gian lệch, thiếu mục, bảng sai số ô) để AI sửa trước khi đưa file.
 4. Tải file Word, tìm `[cần kiểm tra` và `Chèn hình`, tự giải lại các bài.
@@ -80,7 +80,7 @@ Thiếu số tiết thì AI lấy 1 tiết; thiếu bộ sách thì lấy Kết 
 | Hiện tượng | Cách xử lí |
 |---|---|
 | AI không hiểu `/vedu` | Kiểm tra skill đã bật, mở cuộc trò chuyện mới, hoặc viết "Dùng skill vedu, soạn bài ... lớp ..., ... tiết" |
-| Giáo án hiện trong khung chat, không có file | "Chạy scripts/convert.cjs và đưa mình file .docx" |
+| Bài hiện trong khung chat, không có file | "Chạy scripts/convert.cjs và đưa mình file .docx" |
 | AI không chạy được mã | Xin bản Markdown, dán vào trang Xuất file |
 | Công thức là ảnh hoặc còn dấu `$` | AI đã tự tạo file. Nhắn như dòng thứ hai |
 | Nội dung rơi nhầm mục trong mẫu của trường | Nói rõ mục nào ứng với mục nào, hoặc chỉnh trên trang Xuất file |
@@ -94,14 +94,14 @@ node skills/vedu/scripts/convert.cjs bai.md --out ra --tex
 node skills/vedu/scripts/convert.cjs bai.md --template mau-truong.docx
 node skills/vedu/scripts/convert.cjs --outline mau-truong.docx
 node skills/vedu/scripts/convert.cjs --check bai.md
-node skills/vedu/scripts/convert.cjs --text giao-an-cu.docx
+node skills/vedu/scripts/convert.cjs --text bai-cu.docx
 ```
 
 File `.tex` biên dịch bằng XeLaTeX.
 
 ## Văn bản và phiên bản
 
-Phiên bản có dạng `v1.0.0 · VB 2026-12-31`: số đầu là bản của trang, số sau là ngày của bộ văn bản mà bản đó dựa vào. Dấu này đi theo prompt, Markdown và file Word. Dán lại một giáo án cũ thì trang nói văn bản nào đã đổi từ đó.
+Phiên bản có dạng `v1.0.1 · VB 2026-12-31`: số đầu là bản của trang, số sau là ngày của bộ văn bản mà bản đó dựa vào. Dấu này đi theo prompt, Markdown và file Word. Dán lại một bài cũ thì trang nói văn bản nào đã đổi từ đó.
 
 - Mỗi văn bản có link nguồn; nguồn không phải cổng chính thức được ghi rõ là nguồn phụ.
 - Tóm tắt trên trang không thay cho bản gốc.
